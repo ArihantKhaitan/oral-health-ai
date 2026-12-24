@@ -72,7 +72,7 @@ docker build -t oral-health-ai .
 docker run -p 8501:8501 oral-health-ai
 ```
 
-Tests: `pip install pytest && pytest`
+Tests: `pip install pytest && pytest`. Update the live demo: `bash deploy_space.sh`
 
 ## How it works
 
@@ -91,6 +91,7 @@ model/              ONNX model and its settings
 training/           full pipeline, from download to evaluation
 results/            metrics and plots
 tests/              automated tests
+deploy_space.sh     publishes the app to the Hugging Face Space
 ```
 
 Use the model from Python:
