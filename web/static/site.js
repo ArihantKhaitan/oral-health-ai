@@ -85,9 +85,51 @@
     return () => { clearInterval(timer); teeth.forEach(tooth => tooth.classList.remove('done')); };
   }
 
+  /* Camera: phones open their own camera app, which has flash and focus. Computers use the webcam inside the frame. */
+  let stream = null, opening = 0;
+  function cameraOff() {
+    opening++;
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    stream = $('viewfinder').srcObject = null;
+    $('viewfinder').hidden = $('camera-tools').hidden = true;
+    $('frame').classList.remove('camera-on');
+  }
+  async function cameraOn() {
+    if (matchMedia('(pointer: coarse)').matches) { $('phone-camera').click(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say('camera_missing', true); return; }
+    const mine = ++opening;
+    say('camera_starting');
+    try {
+      const found = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: { ideal: 1920 }, height: { ideal: 1080 }, facingMode: { ideal: 'environment' } } });
+      if (mine !== opening) { found.getTracks().forEach(track => track.stop()); return; }
+      stream = found;
+    } catch (error) {
+      if (mine === opening) say(error.name === 'NotAllowedError' || error.name === 'SecurityError' ? 'camera_blocked' : 'camera_missing', true);
+      return;
+    }
+    const video = $('viewfinder');
+    video.srcObject = stream;
+    video.classList.toggle('mirror', stream.getVideoTracks()[0].getSettings().facingMode !== 'environment');
+    video.hidden = $('camera-tools').hidden = false;
+    $('frame').classList.add('camera-on');
+    await video.play().catch(() => {});
+    say('camera_ready');
+    $('capture').focus();
+  }
+  // Saves exactly the square shown in the frame, not mirrored.
+  function capture() {
+    const video = $('viewfinder'), side = Math.min(video.videoWidth, video.videoHeight);
+    if (!side) return;
+    const canvas = el('canvas', { width: side, height: side });
+    canvas.getContext('2d').drawImage(video, (video.videoWidth - side) / 2, (video.videoHeight - side) / 2, side, side, 0, 0, side, side);
+    cameraOff();
+    canvas.toBlob(blob => check(blob), 'image/jpeg', 0.95);
+  }
+
   let run = 0;
   async function check(file) {
     if (!file) return;
+    cameraOff();
     const mine = ++run;
     const frame = $('frame');
     state.result = null; showResult();
@@ -124,7 +166,7 @@
 
   function reset() {
     Object.assign(state, { photo: null, result: null });
-    $('photo').value = '';
+    $('photo').value = $('phone-camera').value = '';
     $('preview').hidden = $('heat').hidden = $('photo-tools').hidden = true;
     $('frame').classList.remove('has-photo', 'checking');
     showResult(); say(null);
@@ -203,7 +245,12 @@
 
   /* Events */
   $('photo').addEventListener('change', event => check(event.target.files[0]));
-  $('again').addEventListener('click', () => { run++; reset(); $('photo').focus(); });
+  $('phone-camera').addEventListener('change', event => check(event.target.files[0]));
+  $('take').addEventListener('click', cameraOn);
+  $('capture').addEventListener('click', capture);
+  $('camera-off').addEventListener('click', () => { cameraOff(); say(null); $('take').focus(); });
+  $('again').addEventListener('click', () => { run++; reset(); $('take').focus(); });
+  addEventListener('pagehide', cameraOff);
   $('heat-toggle').addEventListener('change', toggleHeat);
   $('answers').addEventListener('change', showAdvice);
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
