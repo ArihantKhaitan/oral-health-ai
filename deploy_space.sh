@@ -14,7 +14,7 @@ git archive HEAD app.py oral_ai model web Dockerfile requirements.txt LICENSE RE
 
 cd "$work/space"
 mv README_HF.md README.md
-echo '*.onnx filter=lfs diff=lfs merge=lfs -text' > .gitattributes
+printf '%s filter=lfs diff=lfs merge=lfs -text\n' '*.onnx' '*.woff2' > .gitattributes
 git lfs install --local > /dev/null
 git add -A
 if git diff --cached --quiet; then echo "The Space is already up to date."; exit 0; fi
