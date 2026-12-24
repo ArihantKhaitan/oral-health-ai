@@ -1,4 +1,4 @@
-"""Calibrate the exported model on the validation photos, then score it once on the test photos.
+"""Step 6. Calibrate the exported model on the validation photos, then score it once on the test photos.
 
 Uses the app's own code path (oral_ai.model), so the numbers describe what users get.
 Writes model/model_info.json, results/metrics.json and the plots in results/.
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from oral_ai.model import NOT_A_MOUTH, OralModel, calibrate  # noqa: E402
 
-TARGET_SENSITIVITY = 0.92
+FALSE_ALARMS = 0.05      # share of other validation photos allowed to raise an alert
 
 
 def predict_all(model, paths, cache):
@@ -23,6 +23,17 @@ def predict_all(model, paths, cache):
     out = np.stack([model.run(Image.open(p))[0] for p in paths])
     np.save(cache, out)
     return out
+
+
+def fit_bias(p, target, strength=0.01):
+    """One offset per class, so that common training classes stop crowding out rare ones. Kept small by `strength`."""
+    logits, weight, bias = np.log(np.clip(p, 1e-9, 1)), (target / np.maximum(1, target.sum(0))).sum(1), np.zeros(p.shape[1])
+    weight /= weight.sum()
+    for _ in range(3000):
+        q = np.exp(logits + bias - (logits + bias).max(1, keepdims=True))
+        q /= q.sum(1, keepdims=True)
+        bias -= 2 * (((q - target) * weight[:, None]).sum(0) + strength * bias)
+    return bias.round(3)
 
 
 def interval(k, n):
@@ -41,7 +52,7 @@ def main(work, tag=''):
     classes = model.classes
     s_ix, nm = model.suspicious_ix, classes.index(NOT_A_MOUTH)
     probs, Y, sus = {}, {}, {}
-    for split in ('val', 'test', 'ext'):
+    for split in ('val', 'test', 'ext', 'newtest', 'bench'):
         m = d['split'] == split
         probs[split] = predict_all(model, [work / p for p in d['p'][m]], work / f'pred_{split}{tag}.npy')
         Y[split] = d['Y'][m]
@@ -51,13 +62,15 @@ def main(work, tag=''):
     # Everything below this line that is chosen, is chosen on validation photos only.
     known = Y['val'].sum(1) > 0
     target = Y['val'][known] / Y['val'][known].sum(1, keepdims=True)
-    nll = {T: -(target * np.log(calibrate(probs['val'][known], T) + 1e-9)).sum(1).mean() for T in np.arange(0.5, 2.55, 0.05)}
+    bias = fit_bias(probs['val'][known], target)
+    nll = {T: -(target * np.log(calibrate(probs['val'][known], T, bias) + 1e-9)).sum(1).mean() for T in np.arange(0.5, 2.55, 0.05)}
     T = float(min(nll, key=nll.get))
-    P = {k: calibrate(v, T) for k, v in probs.items()}
+    P = {k: calibrate(v, T, bias) for k, v in probs.items()}
     score = {k: v[:, s_ix].sum(1) for k, v in P.items()}
     mouth = {k: v[:, nm] < 0.5 for k, v in P.items()}
     is_mouth_photo = {k: Y[k][:, nm] == 0 for k in P}
-    alert = round(float(np.floor(np.quantile(score['val'][sus['val']], 1 - TARGET_SENSITIVITY) * 100)) / 100, 2)
+    others = ~sus['val'] & is_mouth_photo['val']
+    alert = round(float(np.ceil(np.quantile(score['val'][others], 1 - FALSE_ALARMS) * 100)) / 100, 2)
 
     def top(p):
         p = p.copy()
@@ -90,6 +103,10 @@ def main(work, tag=''):
     pos, neg = sus['test'], ~sus['test'] & is_mouth_photo['test']
     cancer = Y['test'][:, classes.index('Oral_Cancer')] > 0
     normal = Y['test'][:, classes.index('Normal_Mouth')] > 0
+    healthy_ix, decay_ix = classes.index('Normal_Mouth'), classes.index('Caries')
+    fresh = {k: Y['newtest'][:, i] > 0 for k, i in (('healthy', healthy_ix), ('decay', decay_ix))}
+    fresh_top, fresh_flag = top(P['newtest']), (score['newtest'] >= alert) & mouth['newtest']
+    dentist_ok = right('bench')[1]
     ext_flag = (score['ext'] >= alert) & mouth['ext']
     # Same clinic, same cameras: shows the score reacts to lesions, not to which dataset a photo came from.
     clinic = np.array(['/hr/' in p for p in d['p'][d['split'] == 'test']])
@@ -109,7 +126,12 @@ def main(work, tag=''):
         'lesions_told_healthy': float((answered & (pred == classes.index('Normal_Mouth')))[pos].mean()),
         'not_a_mouth_rejected': float(recall[nm]), 'mouth_photos_wrongly_rejected': float((~mouth['test'][is_mouth_photo['test']]).mean()),
         'per_class': {c: {'recall': round(float(recall[i]), 3), 'precision': round(float(precision[i]), 3), 'photos': int(cm[i].sum())} for i, c in enumerate(classes)},
-        'external_benign_vs_malignant': {'photos': int(len(ext_label)), 'auc': float(roc_auc_score(ext_label, score['ext'])),
+        'healthy_clinic_closeups': {'photos': int(fresh['healthy'].sum()), 'called_healthy': float((fresh_top == healthy_ix)[fresh['healthy']].mean()),
+                                    'called_gingivitis': float((fresh_top == classes.index('Gingivitis'))[fresh['healthy']].mean()),
+                                    'not_flagged': float(1 - fresh_flag[fresh['healthy']].mean())},
+        'decay_from_another_source': {'photos': int(fresh['decay'].sum()), 'called_decay': float((fresh_top == decay_ix)[fresh['decay']].mean())},
+        'dentist_labelled_mixed': {'photos': len(dentist_ok), 'answer_among_dentist_labels': float(dentist_ok.mean())},
+        'external_benign_vs_malignant': {'photos': len(ext_label), 'auc': float(roc_auc_score(ext_label, score['ext'])),
                                          'malignant_flagged': float(ext_flag[ext_label == 1].mean()), 'benign_flagged': float(ext_flag[ext_label == 0].mean())},
     }
     metrics = json.loads(json.dumps(metrics), parse_float=lambda x: round(float(x), 4))
@@ -117,7 +139,7 @@ def main(work, tag=''):
     if tag:
         return metrics, P, d
     info = json.loads(info_path.read_text(encoding='utf-8'))
-    info.update(temperature=round(T, 2), alert_level=alert, unsure_below=unsure, metrics=metrics)
+    info.update(temperature=round(T, 2), bias=bias.tolist(), alert_level=alert, unsure_below=unsure, metrics=metrics)
     info_path.write_text(json.dumps(info, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     (ROOT / 'results').mkdir(exist_ok=True)
     (ROOT / 'results' / 'metrics.json').write_text(json.dumps(metrics, indent=2) + '\n', encoding='utf-8')

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.page_title }}</title>
+<meta name="description" content="{{ t.hero_text }}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/site.css?v={{ version }}">
+<script type="application/json" id="page-data">{{ page_data | safe }}</script>
+<script src="/static/site.js?v={{ version }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#check" data-t="skip">{{ t.skip }}</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="30" height="30">{{ t.app_title }}</a>
+    <nav>
+      <a href="#conditions" data-t="nav_conditions">{{ t.nav_conditions }}</a>
+      <a href="#accuracy" data-t="nav_accuracy">{{ t.nav_accuracy }}</a>
+    </nav>
+    <div class="languages" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="en" lang="en" aria-pressed="{{ 'true' if lang == 'en' else 'false' }}">English</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="{{ 'true' if lang == 'hi' else 'false' }}">हिंदी</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap check" id="check">
+  <div class="intro" id="intro">
+    <h1 data-t="hero_title">{{ t.hero_title }}</h1>
+    <p class="lead" data-t="hero_text">{{ t.hero_text }}</p>
+    <h2 class="tips-title" data-t="photo_tips_title">{{ t.photo_tips_title }}</h2>
+    <ul class="tips" data-list="photo_tips">{% for tip in t.photo_tips %}<li>{{ tip }}</li>{% endfor %}</ul>
+  </div>
+
+  <div class="stage">
+    <label class="frame" id="frame">
+      <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/*" aria-describedby="privacy">
+      <span class="chart" id="chart">{{ chart | safe }}</span>
+      <span class="frame-text">
+        <span class="button" id="choose" data-t="choose_photo">{{ t.choose_photo }}</span>
+        <span class="drop-hint" data-t="drop_hint">{{ t.drop_hint }}</span>
+      </span>
+      <img id="preview" alt="{{ t.your_photo }}" data-alt="your_photo" hidden>
+      <img id="heat" alt="" hidden>
+    </label>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="photo-tools" id="photo-tools" hidden>
+      <label class="switch"><input type="checkbox" id="heat-toggle"><span data-t="show_heat">{{ t.show_heat }}</span></label>
+      <button type="button" class="text-button" id="again" data-t="try_another">{{ t.try_another }}</button>
+      <p class="heat-help" id="heat-help" data-t="heat_help" hidden>{{ t.heat_help }}</p>
+    </div>
+    <p class="privacy" id="privacy"><span data-t="privacy">{{ t.privacy }}</span> <span data-t="not_diagnosis">{{ t.not_diagnosis }}</span></p>
+  </div>
+
+  <article class="slip" id="slip" tabindex="-1" aria-label="{{ t.result_title }}" hidden></article>
+</section>
+
+<section class="wrap questions" id="questions">
+  <div class="section-head">
+    <h2 data-t="questions_title">{{ t.questions_title }}</h2>
+    <p data-t="questions_text">{{ t.questions_text }}</p>
+  </div>
+  <form id="answers" autocomplete="off">
+    <fieldset>
+      <legend data-t="warn_title">{{ t.warn_title }}</legend>
+      {% for key in warnings %}<label class="tick"><input type="checkbox" name="answer" value="{{ key }}"><span data-t="{{ key }}">{{ t[key] }}</span></label>{% endfor %}
+      <p class="advice advice-alert" id="warn-advice" role="status" hidden data-t="warn_msg">{{ t.warn_msg }}</p>
+    </fieldset>
+    <fieldset>
+      <legend data-t="risk_title">{{ t.risk_title }}</legend>
+      {% for key in risks %}<label class="tick"><input type="checkbox" name="answer" value="{{ key }}"><span data-t="{{ key }}">{{ t[key] }}</span></label>{% endfor %}
+      <p class="advice" id="risk-advice" role="status" hidden></p>
+    </fieldset>
+  </form>
+</section>
+
+<section class="wrap conditions" id="conditions">
+  <div class="section-head">
+    <h2 data-t="conditions_title">{{ t.conditions_title }}</h2>
+    <p data-t="conditions_text">{{ t.conditions_text }}</p>
+  </div>
+  <div class="groups">
+    {% for level in ('high', 'medium', 'low') %}
+    <div class="group">
+      <h3 class="group-{{ level }}" data-t="group_{{ level }}">{{ t['group_' ~ level] }}</h3>
+      {% for key in groups[level] %}{% set c = conditions[key][lang] %}
+      <details data-condition="{{ key }}">
+        <summary data-t="disease_{{ key }}">{{ t['disease_' ~ key] }}</summary>
+        <p data-c="description">{{ c.description }}</p>
+        <h4 data-t="signs_shown">{{ t.signs_shown }}</h4>
+        <ul data-c="symptoms">{% for item in c.symptoms[:5] %}<li>{{ item }}</li>{% endfor %}</ul>
+        <h4 data-t="causes_title">{{ t.causes_title }}</h4>
+        <ul data-c="causes">{% for item in c.causes[:5] %}<li>{{ item }}</li>{% endfor %}</ul>
+      </details>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if metrics %}
+<section class="wrap accuracy" id="accuracy">
+  <div class="section-head">
+    <h2 data-t="accuracy_title">{{ t.accuracy_title }}</h2>
+    <p data-m="accuracy_text"></p>
+  </div>
+  <div class="accuracy-body">
+    <div>
+      <ul class="findings"><li data-m="acc_caught"></li><li data-m="acc_false"></li><li data-m="acc_exact"></li></ul>
+      <h3 data-t="limits_title">{{ t.limits_title }}</h3>
+      <ul class="limits" data-list="limits">{% for item in t.limits %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <table>
+      <caption data-t="acc_table">{{ t.acc_table }}</caption>
+      <thead><tr><th scope="col" data-t="acc_condition">{{ t.acc_condition }}</th><th scope="col" data-t="acc_right">{{ t.acc_right }}</th><th scope="col" data-t="acc_photos">{{ t.acc_photos }}</th></tr></thead>
+      <tbody>
+      {% for key, row in metrics.per_class.items() | sort(attribute='1.recall', reverse=true) if key != 'Not_A_Mouth' %}
+        <tr><th scope="row" data-t="disease_{{ key }}">{{ t['disease_' ~ key] }}</th>
+          <td><span class="bar" style="--v:{{ row.recall }}"></span>{{ (row.recall * 100) | round | int }}%</td><td>{{ row.photos }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p data-t="disclaimer_text">{{ t.disclaimer_text }}</p>
+    <p><span data-t="made_by">{{ t.made_by }}</span><br>
+      <a href="https://github.com/ArihantKhaitan/oral-health-ai" data-t="source_code">{{ t.source_code }}</a>
+      <a href="https://github.com/ArihantKhaitan/oral-health-ai/issues" data-t="report_bug">{{ t.report_bug }}</a></p>
+  </div>
+</footer>
+</body>
+</html>

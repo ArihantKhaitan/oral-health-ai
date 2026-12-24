@@ -1,15 +1,17 @@
 import io
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 import pytest
 from PIL import Image
-from streamlit.testing.v1 import AppTest
+from starlette.testclient import TestClient
 
 from oral_ai.content import DISEASE_DATABASE, TRANSLATIONS, get_disease_info, translate
 from oral_ai.model import NOT_A_MOUTH, OralModel, load_photo, overlay_heatmap, photo_issues
 from oral_ai.report import build_report
+from oral_ai.server import RISKS, WARNINGS, app
 
 ROOT = Path(__file__).resolve().parent.parent
 rng = np.random.default_rng(0)
@@ -18,6 +20,12 @@ rng = np.random.default_rng(0)
 @pytest.fixture(scope='module')
 def model():
     return OralModel()
+
+
+def jpeg(image=None):
+    buf = io.BytesIO()
+    (image or noise()).save(buf, 'JPEG')
+    return {'photo': ('photo.jpg', buf.getvalue(), 'image/jpeg')}
 
 
 def noise(w=300, h=200):
@@ -41,7 +49,7 @@ def test_every_class_has_text(model):
 
 def test_translate_falls_back():
     assert translate('no_such_key', 'hi') == 'no_such_key'
-    assert translate('results_title', 'fr') == TRANSLATIONS['en']['results_title']
+    assert translate('result_title', 'fr') == TRANSLATIONS['en']['result_title']
 
 
 def test_prediction_is_valid(model):
@@ -103,18 +111,53 @@ def test_report(model, lang):
     assert translate('risk_paan', lang) in report
 
 
-def test_app_runs_and_switches_language():
-    app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=60).run()
-    assert not app.exception
-    app.checkbox(key='warn_sore').check().run()
-    assert any(TRANSLATIONS['en']['warn_msg'] in m.value for m in app.markdown)
-    app.session_state['language'] = 'hi'
-    app.run()
-    assert not app.exception
-    assert any(TRANSLATIONS['hi']['warn_msg'] in m.value for m in app.markdown)
+@pytest.fixture(scope='module')
+def client():
+    return TestClient(app, raise_server_exceptions=False)
+
+
+@pytest.mark.parametrize('lang', ['en', 'hi'])
+def test_page(client, lang):
+    page = client.get('/', params={'lang': lang})
+    assert page.status_code == 200
+    assert f'<html lang="{lang}">' in page.text
+    for key in ('hero_title', 'choose_photo', 'disclaimer_text', *RISKS, *WARNINGS):
+        assert TRANSLATIONS[lang][key] in page.text
+
+
+def test_every_text_key_used_by_the_page_exists():
+    used = set(re.findall(r'data-(?:t|list|alt|m)="([a-z_]+)"', (ROOT / 'web' / 'index.html').read_text(encoding='utf-8')))
+    used |= set(re.findall(r"\bt\('([a-z_]+)'\)", (ROOT / 'web' / 'static' / 'site.js').read_text(encoding='utf-8')))
+    assert used and used <= TRANSLATIONS['en'].keys()
+
+
+def test_check_photo(client):
+    reply = client.post('/api/check', files=jpeg())
+    data = reply.json()
+    assert reply.status_code == 200 and reply.headers['cache-control'] == 'no-store'
+    assert data['status'] in ('ok', 'unsure', 'not_mouth') and 0 <= data['suspicious'] <= 100
+    assert len(data['scores']) == len(DISEASE_DATABASE)
+
+
+@pytest.mark.parametrize('files', [None, {'photo': ('notes.jpg', b'not a photo', 'image/jpeg')}, {'photo': ('empty.jpg', b'', 'image/jpeg')}])
+def test_bad_files_are_refused(client, files):
+    reply = client.post('/api/check', files=files, data={'x': '1'})
+    assert reply.status_code == 422 and reply.json() == {'error': 'bad_image'}
+
+
+def test_huge_file_is_refused(client):
+    assert client.post('/api/check', files={'photo': ('big.jpg', b'0' * (15 * 1024 * 1024 + 1), 'image/jpeg')}).json() == {'error': 'too_large'}
+
+
+def test_report_download(client):
+    reply = client.post('/api/report', files=jpeg(), data={'lang': 'hi', 'when': '<b>today</b>', 'answer': ['warn_sore', 'risk_paan', 'made_up']})
+    assert reply.status_code == 200 and 'attachment' in reply.headers['content-disposition']
+    assert TRANSLATIONS['hi']['warn_sore'] in reply.text and TRANSLATIONS['hi']['risk_paan'] in reply.text
+    assert '<b>today</b>' not in reply.text and 'made_up' not in reply.text
 
 
 def test_model_info_is_complete():
     info = json.loads((ROOT / 'model' / 'model_info.json').read_text(encoding='utf-8'))
     assert 0 < info['alert_level'] < 1 and 0 < info['unsure_below'] < 1
-    assert (ROOT / 'model' / info['file']).stat().st_size > 1_000_000
+    for network in info['networks']:
+        assert 1_000_000 < (ROOT / 'model' / network['file']).stat().st_size < 50_000_000

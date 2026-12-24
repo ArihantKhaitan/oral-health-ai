@@ -1,8 +1,7 @@
 """Model loading, preprocessing, prediction and heatmaps.
 
-The network ships as an ONNX file with two outputs per image:
-  probs  class probabilities
-  cam    one 7x7 evidence map per class (exact class activation map)
+Two networks look at every photo and their answers are averaged. Both ship as ONNX files that return `probs`,
+the class probabilities. The first also returns `cam`, one 7x7 evidence map per class, used for the heatmap.
 Nothing here depends on Streamlit, so it can be used from scripts and tests.
 """
 import json
@@ -55,17 +54,13 @@ def photo_issues(image):
 BLUR_LIMIT = 0.06     # sharp photos score above 0.08, visibly blurred ones around 0.04
 
 
-class OralModel:
-    def __init__(self, model_dir=MODEL_DIR):
+class Network:
+    def __init__(self, folder, spec):
         import onnxruntime as ort
-        model_dir = Path(model_dir)
-        self.info = json.loads((model_dir / 'model_info.json').read_text(encoding='utf-8'))
-        self.classes = self.info['classes']
-        self.size = self.info['img_size']
-        self.mean = np.array(self.info['mean'], np.float32)
-        self.std = np.array(self.info['std'], np.float32)
-        self.session = ort.InferenceSession(str(model_dir / self.info['file']), providers=['CPUExecutionProvider'])
-        self.suspicious_ix = [self.classes.index(c) for c in SUSPICIOUS]
+        self.size = spec['img_size']
+        self.mean, self.std = (np.array(spec[k], np.float32) for k in ('mean', 'std'))
+        self.session = ort.InferenceSession(str(folder / spec['file']), providers=['CPUExecutionProvider'])
+        self.outputs = [o.name for o in self.session.get_outputs()]
 
     def preprocess(self, image):
         """RGB image -> 1x3xHxW float array, scaled the same way as in training."""
@@ -74,14 +69,29 @@ class OralModel:
         return x.transpose(2, 0, 1)[None]
 
     def run(self, image):
-        """Raw probabilities and evidence maps, averaged over the photo and its mirror image."""
+        """Outputs averaged over the photo and its mirror image."""
         x = self.preprocess(image)
-        probs, cam = self.session.run(['probs', 'cam'], {'image': np.concatenate([x, x[..., ::-1]])})
-        return probs.mean(0), (cam[0] + cam[1][..., ::-1]) / 2
+        out = dict(zip(self.outputs, self.session.run(None, {'image': np.concatenate([x, x[..., ::-1]])})))
+        cam = (out['cam'][0] + out['cam'][1][..., ::-1]) / 2 if 'cam' in out else None
+        return out['probs'].mean(0), cam
+
+
+class OralModel:
+    def __init__(self, model_dir=MODEL_DIR):
+        model_dir = Path(model_dir)
+        self.info = json.loads((model_dir / 'model_info.json').read_text(encoding='utf-8'))
+        self.classes = self.info['classes']
+        self.networks = [Network(model_dir, spec) for spec in self.info['networks']]
+        self.suspicious_ix = [self.classes.index(c) for c in SUSPICIOUS]
+
+    def run(self, image):
+        """Raw probabilities averaged over the networks, and the evidence maps."""
+        results = [network.run(image) for network in self.networks]
+        return np.mean([probs for probs, _ in results], axis=0), next(cam for _, cam in results if cam is not None)
 
     def predict(self, image):
         probs, cam = self.run(image)
-        probs = calibrate(probs, self.info['temperature'])
+        probs = calibrate(probs, self.info['temperature'], self.info['bias'])
         not_mouth = self.classes.index(NOT_A_MOUTH)
         order = [i for i in np.argsort(-probs) if i != not_mouth]
         top, suspicious = order[0], float(probs[self.suspicious_ix].sum())
@@ -102,9 +112,10 @@ class OralModel:
         )
 
 
-def calibrate(probs, temperature):
-    """Temperature scaling: makes a stated 80% mean right about 80% of the time. Fitted in training/evaluate.py."""
-    logits = np.log(np.clip(probs, 1e-9, 1)) / temperature
+def calibrate(probs, temperature, bias=0.0):
+    """Correct the raw probabilities: `bias` offsets conditions the networks name too often or too rarely, and
+    `temperature` makes a stated 80% mean right about 80% of the time. Both are fitted in training/evaluate.py."""
+    logits = (np.log(np.clip(probs, 1e-9, 1)) + np.asarray(bias)) / temperature
     scaled = np.exp(logits - logits.max(-1, keepdims=True))
     return scaled / scaled.sum(-1, keepdims=True)
 

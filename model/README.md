@@ -1,8 +1,8 @@
 # Model
 
-- `oral_health_b0.onnx`: EfficientNet-B0, 224x224 RGB input, outputs `probs` (12 classes) and `cam` (a 7x7 map per class).
+- `convnext_tiny.onnx`: ConvNeXt-Tiny. Outputs `probs` (12 classes) and `cam` (a 7x7 map per class, used for the heatmap).
+- `dinov2_small.onnx`: DINOv2 ViT-S/14. Outputs `probs`.
 - `model_info.json`: class names, preprocessing, calibration, alert level and test metrics. The app reads everything from here.
 
-`training/export_onnx.py` writes the network and `training/evaluate.py` updates the settings and metrics. See [training](../training/README.md).
-
-The Keras model used up to version 3 (`oral_disease_model.h5`) is in the git history.
+`training/export_onnx.py` writes the networks and `training/evaluate.py` adds the settings and metrics. See
+[training](../training/README.md). Models from earlier versions are in the git history.

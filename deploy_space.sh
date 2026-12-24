@@ -10,7 +10,7 @@ trap 'rm -rf "$work"' EXIT
 
 GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 "$url" "$work/space"
 find "$work/space" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-git archive HEAD app.py oral_ai model/oral_health_b0.onnx model/model_info.json .streamlit Dockerfile requirements.txt LICENSE README_HF.md | tar -x -C "$work/space"
+git archive HEAD app.py oral_ai model web Dockerfile requirements.txt LICENSE README_HF.md | tar -x -C "$work/space"
 
 cd "$work/space"
 mv README_HF.md README.md

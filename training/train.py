@@ -1,6 +1,6 @@
-"""Step 4. Fine-tune EfficientNet-B0. Runs on a CPU in about an hour.
+"""Step 3. Fine-tune one network.
 
-cd WORK_DIR && python path/to/training/train.py EPOCHS PHOTOS_PER_EPOCH checkpoint.pt
+cd WORK_DIR && python path/to/training/train.py EPOCHS PHOTOS_PER_EPOCH OUT.pt TIMM_MODEL LEARNING_RATE LAYER_DECAY
 """
 
 import copy
@@ -98,6 +98,12 @@ def loss_fn(o, t):
     return torch.where(a, l, -ls[:, SUS].logsumexp(1)).mean()  # no label row = "suspicious lesion, exact type unknown"
 
 
+def fw(m, b):
+    with torch.autocast('cpu', dtype=torch.bfloat16):
+        o = m(b)
+    return o.float().softmax(1)
+
+
 @torch.inference_mode()
 def predict(m, ix, flip=False):
     m.eval()
@@ -105,9 +111,9 @@ def predict(m, ix, flip=False):
     for i in range(0, len(ix), 64):
         a = np.stack([cv2.resize(X[j], (S, S), interpolation=cv2.INTER_AREA) for j in ix[i : i + 64]])
         b = norm(a)
-        o = m(b).softmax(1)
+        o = fw(m, b)
         if flip:
-            o = (o + m(b.flip(3)).softmax(1)) / 2
+            o = (o + fw(m, b.flip(3))) / 2
         P.append(o.numpy())
     return np.concatenate(P)
 
@@ -131,11 +137,17 @@ if __name__ == '__main__':
     N = int(sys.argv[2])
     BS = 24
     out = sys.argv[3]
-    m = timm.create_model('efficientnet_b0.ra4_e3600_r224_in1k', pretrained=True, num_classes=K, drop_rate=0.3, drop_path_rate=0.1)
+    NAME = sys.argv[4]
+    LR = float(sys.argv[5])
+    LD = float(sys.argv[6])
+    torch.set_num_threads(2)
+    m = timm.create_model(NAME, pretrained=True, num_classes=K, drop_rate=0.2, drop_path_rate=0.1, **({'img_size': 224} if 'vit' in NAME else {}))
+    if 'vit' not in NAME:
+        m = m.to(memory_format=torch.channels_last)
     c = m.pretrained_cfg
     M[:] = np.array(c['mean']) * 255
     D[:] = np.array(c['std']) * 255
-    json.dump({'mean': list(c['mean']), 'std': list(c['std'])}, open('norm.json', 'w'))
+    json.dump({'mean': list(c['mean']), 'std': list(c['std'])}, open(out + '.norm.json', 'w'))
     tr = np.where(sp == 'train')[0]
     va = np.where(sp == 'val')[0]
     # sampling: classes balanced (sqrt), and each duplicate-group counts once inside a class
@@ -145,26 +157,37 @@ if __name__ == '__main__':
     yy = np.where(sus[tr], K, Y[tr].argmax(1))
     for c_ in np.unique(yy):
         w[yy == c_] *= (w[yy == c_].sum() ** 0.4) / w[yy == c_].sum()
-    head = [p for n, p in m.named_parameters() if n.startswith('classifier')]
-    body = [p for n, p in m.named_parameters() if not n.startswith('classifier')]
-    opt = torch.optim.AdamW([{'params': body, 'lr': 2e-4}, {'params': head, 'lr': 2e-3}], weight_decay=0.03)
+    from timm.optim import param_groups_layer_decay
+
+    pg = param_groups_layer_decay(m, weight_decay=0.05, layer_decay=LD)
+    opt = torch.optim.AdamW(pg, lr=LR)
     steps = EP * (N // BS)
-    sch = torch.optim.lr_scheduler.OneCycleLR(opt, [2e-4, 2e-3], total_steps=steps, pct_start=0.15)
+    sch = torch.optim.lr_scheduler.OneCycleLR(opt, [LR * g['lr_scale'] for g in pg], total_steps=steps, pct_start=0.12)
     ema = copy.deepcopy(m)
     H = []
     best = -1
-    start=0
-    if os.path.exists(out+'.resume'):
-        r=torch.load(out+'.resume',weights_only=False); m.load_state_dict(r['m']); ema.load_state_dict(r['ema']); opt.load_state_dict(r['opt']); sch.load_state_dict(r['sch']); H,best,start=r['H'],r['best'],r['ep']+1
-        np.random.seed(start); random.seed(start); print('resuming at epoch',start+1)
-    for ep in range(start,EP):
+    start = 0
+    if os.path.exists(out + '.resume'):
+        r = torch.load(out + '.resume', weights_only=False)
+        m.load_state_dict(r['m'])
+        ema.load_state_dict(r['ema'])
+        opt.load_state_dict(r['opt'])
+        sch.load_state_dict(r['sch'])
+        H, best, start = r['H'], r['best'], r['ep'] + 1
+        np.random.seed(start)
+        random.seed(start)
+        print('resuming at epoch', start + 1)
+    for ep in range(start, EP):
         t0 = time.time()
         m.train()
         L = 0
         ix = np.random.choice(tr, N, p=w / w.sum())
         dl = torch.utils.data.DataLoader(DS(ix), batch_size=BS, shuffle=True, drop_last=True, num_workers=1)
         for i, (a, t) in enumerate(dl):
-            l = loss_fn(m(a), t)
+
+            with torch.autocast('cpu', dtype=torch.bfloat16):
+                o = m(a.contiguous(memory_format=torch.channels_last) if 'vit' not in NAME else a)
+            l = loss_fn(o.float(), t)
             opt.zero_grad()
             l.backward()
             nn.utils.clip_grad_norm_(m.parameters(), 2.0)
@@ -190,6 +213,6 @@ if __name__ == '__main__':
             best = f1 + auc
             torch.save(ema.state_dict(), out)
         json.dump(H, open(out + '.hist.json', 'w'))
-        torch.save(dict(m=m.state_dict(),ema=ema.state_dict(),opt=opt.state_dict(),sch=sch.state_dict(),H=H,best=best,ep=ep),out+'.resume')
+        torch.save(dict(m=m.state_dict(), ema=ema.state_dict(), opt=opt.state_dict(), sch=sch.state_dict(), H=H, best=best, ep=ep), out + '.resume')
         if os.environ.get('ONE_EPOCH') and ep + 1 < EP:
-            sys.exit(3)  # low-memory mode: run again to continue with the next epoch
+            sys.exit(3)  # low-memory mode: run again for the next epoch

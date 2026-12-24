@@ -1,6 +1,6 @@
 """Draw results/confusion_matrix.png and results/training_history.png.
 
-    python training/plots.py WORK_DIR CHECKPOINT_NAME
+    python training/plots.py WORK_DIR CHECKPOINT CHECKPOINT
 """
 import json
 import sys
@@ -35,31 +35,24 @@ def confusion(work):
     fig.savefig(OUT / 'confusion_matrix.png', dpi=110)
 
 
-def history(work, checkpoint):
-    h = json.loads((Path(work) / f'{checkpoint}.hist.json').read_text())
-    x = [e['epoch'] for e in h]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    axes[0].plot(x, [e['loss'] for e in h], color='#2563eb', lw=2)
-    axes[0].set_title('Training loss', loc='left', fontsize=12)
-    axes[0].set_ylim(0)
-    for key, label, colour in (('val_auc', 'Suspicious-lesion AUC', '#b45309'), ('val_acc', 'Accuracy', '#2563eb'), ('val_f1', 'Average F1', '#0f766e')):
-        y = [e[key] for e in h]
-        axes[1].plot(x, y, color=colour, lw=2)
-        axes[1].text(x[-1] + .2, y[-1], f'{label} {y[-1]:.2f}', color=colour, va='bottom' if key == 'val_acc' else 'top' if key == 'val_f1' else 'center')
-    axes[1].set_title('Validation photos', loc='left', fontsize=12)
-    axes[1].set_ylim(0, 1.05)
-    axes[1].set_xlim(right=x[-1] * 1.45)
-    for ax in axes:
-        ax.set_xlabel('Epoch')
-        ax.set_xticks(x[::2])
+def history(work, checkpoints):
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+    for key, title, ax in (('val_acc', 'Exact condition correct', axes[0]), ('val_auc', 'Lesions told apart from other photos (AUC)', axes[1])):
+        for checkpoint, label, colour in zip(checkpoints, ('ConvNeXt-Tiny', 'DINOv2 ViT-S'), ('#2238c9', '#b45309')):
+            h = json.loads((Path(work) / f'{checkpoint}.hist.json').read_text())
+            ax.plot([e['epoch'] for e in h], [e[key] for e in h], color=colour, lw=2, label=label)
+        ax.set_title(title, loc='left', fontsize=12)
+        ax.set_xlabel('Pass over the training photos')
+        ax.set_ylim(0, 1.03)
         ax.grid(axis='y', color=GRID)
         ax.set_axisbelow(True)
         ax.spines[['top', 'right', 'left']].set_visible(False)
         ax.tick_params(length=0)
+    axes[0].legend(frameon=False, loc='lower right')
     fig.tight_layout()
     fig.savefig(OUT / 'training_history.png', dpi=110)
 
 
 if __name__ == '__main__':
     confusion(sys.argv[1])
-    history(sys.argv[1], sys.argv[2])
+    history(sys.argv[1], sys.argv[2:])

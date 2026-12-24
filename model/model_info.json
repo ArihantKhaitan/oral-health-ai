@@ -1,17 +1,36 @@
 {
-  "version": "4.0.0",
-  "file": "oral_health_b0.onnx",
-  "architecture": "EfficientNet-B0 (ImageNet weights: timm efficientnet_b0.ra4_e3600_r224_in1k)",
-  "img_size": 224,
-  "mean": [
-    0.5,
-    0.5,
-    0.5
-  ],
-  "std": [
-    0.5,
-    0.5,
-    0.5
+  "version": "5.0.0",
+  "networks": [
+    {
+      "file": "convnext_tiny.onnx",
+      "architecture": "convnext_tiny.in12k_ft_in1k",
+      "img_size": 224,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    {
+      "file": "dinov2_small.onnx",
+      "architecture": "vit_small_patch14_reg4_dinov2.lvd142m",
+      "img_size": 224,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
   ],
   "classes": [
     "Calculus",
@@ -27,61 +46,61 @@
     "Submucous_Fibrosis",
     "Not_A_Mouth"
   ],
-  "temperature": 1.1,
-  "alert_level": 0.42,
-  "unsure_below": 0.45,
+  "temperature": 0.85,
+  "alert_level": 0.21,
+  "unsure_below": 0.6,
   "metrics": {
     "test_photos": 590,
-    "accuracy": 0.7915,
+    "accuracy": 0.8356,
     "accuracy_ci95": [
-      0.757,
-      0.822
+      0.804,
+      0.863
     ],
-    "balanced_accuracy": 0.7356,
-    "answered_share": 0.9203,
-    "accuracy_when_answered": 0.8306,
-    "suspicious_auc": 0.9833,
-    "suspicious_sensitivity": 0.9375,
+    "balanced_accuracy": 0.7985,
+    "answered_share": 0.8492,
+    "accuracy_when_answered": 0.8882,
+    "suspicious_auc": 0.9905,
+    "suspicious_sensitivity": 0.9833,
     "suspicious_sensitivity_ci95": [
-      0.899,
-      0.962
+      0.958,
+      0.994
     ],
-    "suspicious_specificity": 0.9487,
+    "suspicious_specificity": 0.9077,
     "suspicious_specificity_ci95": [
-      0.922,
-      0.967
+      0.875,
+      0.933
     ],
     "same_clinic_only": {
       "lesions": 189,
       "healthy": 58,
-      "auc": 0.9936,
-      "sensitivity": 0.9418,
-      "healthy_not_flagged": 0.9655
+      "auc": 0.9968,
+      "sensitivity": 0.9894,
+      "healthy_not_flagged": 0.8966
     },
-    "cancer_flagged": 0.9508,
+    "cancer_flagged": 0.9836,
     "cancer_flagged_ci95": [
-      0.865,
-      0.983
+      0.913,
+      0.997
     ],
-    "healthy_not_flagged": 0.9672,
-    "lesions_told_healthy": 0.025,
+    "healthy_not_flagged": 0.8962,
+    "lesions_told_healthy": 0.0042,
     "not_a_mouth_rejected": 1.0,
-    "mouth_photos_wrongly_rejected": 0.0016,
+    "mouth_photos_wrongly_rejected": 0.0,
     "per_class": {
       "Calculus": {
-        "recall": 0.75,
-        "precision": 0.706,
-        "photos": 16
+        "recall": 0.739,
+        "precision": 0.708,
+        "photos": 23
       },
       "Caries": {
-        "recall": 0.618,
-        "precision": 0.75,
-        "photos": 34
+        "recall": 0.848,
+        "precision": 0.622,
+        "photos": 33
       },
       "Gingivitis": {
-        "recall": 0.933,
-        "precision": 0.792,
-        "photos": 45
+        "recall": 0.7,
+        "precision": 0.778,
+        "photos": 40
       },
       "Hypodontia": {
         "recall": 0.953,
@@ -89,51 +108,79 @@
         "photos": 43
       },
       "Normal_Mouth": {
-        "recall": 0.951,
-        "precision": 0.883,
+        "recall": 0.929,
+        "precision": 0.95,
         "photos": 183
       },
       "Oral_Cancer": {
-        "recall": 0.754,
-        "precision": 0.676,
+        "recall": 0.869,
+        "precision": 0.736,
         "photos": 61
       },
       "Tooth Discoloration": {
-        "recall": 0.594,
-        "precision": 0.76,
-        "photos": 32
+        "recall": 0.677,
+        "precision": 0.875,
+        "photos": 31
       },
       "Ulcers": {
-        "recall": 0.622,
-        "precision": 0.852,
+        "recall": 0.811,
+        "precision": 0.938,
         "photos": 37
       },
       "Leukoplakia": {
-        "recall": 0.61,
-        "precision": 0.658,
+        "recall": 0.683,
+        "precision": 0.7,
         "photos": 41
       },
       "Lichen_Planus": {
-        "recall": 0.62,
-        "precision": 0.633,
+        "recall": 0.74,
+        "precision": 0.771,
         "photos": 50
       },
       "Submucous_Fibrosis": {
-        "recall": 0.688,
-        "precision": 0.75,
+        "recall": 0.833,
+        "precision": 0.851,
         "photos": 48
       },
       "Not_A_Mouth": {
         "recall": 1.0,
-        "precision": 0.995,
+        "precision": 1.0,
         "photos": 220
       }
     },
+    "healthy_clinic_closeups": {
+      "photos": 150,
+      "called_healthy": 1.0,
+      "called_gingivitis": 0.0,
+      "not_flagged": 1.0
+    },
+    "decay_from_another_source": {
+      "photos": 120,
+      "called_decay": 0.85
+    },
+    "dentist_labelled_mixed": {
+      "photos": 66,
+      "answer_among_dentist_labels": 0.3182
+    },
     "external_benign_vs_malignant": {
       "photos": 302,
-      "auc": 0.8529,
-      "malignant_flagged": 0.9028,
-      "benign_flagged": 0.4367
+      "auc": 0.8331,
+      "malignant_flagged": 0.9861,
+      "benign_flagged": 0.7911
     }
-  }
+  },
+  "bias": [
+    0.146,
+    -0.427,
+    0.04,
+    0.229,
+    -0.499,
+    -0.127,
+    0.542,
+    0.688,
+    -0.257,
+    -0.372,
+    0.021,
+    0.017
+  ]
 }

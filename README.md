@@ -1,60 +1,65 @@
-# 🦷 Oral Health AI
+# Oral Health AI
 
-Take a photo of your mouth and get a first check for 10 conditions, in English or Hindi. Built for early detection of
-oral cancer and the pre-cancerous conditions linked to tobacco, gutkha and supari.
+Take a photo of your mouth and get a first check for ten conditions, in English or Hindi. Built for early detection of
+mouth cancer and the pre-cancerous conditions linked to tobacco, gutkha and supari.
 
-[Live demo](https://huggingface.co/spaces/Arihant2409/oral-health-ai) · [Report a bug](https://github.com/ArihantKhaitan/oral-health-ai/issues) · [How it was trained](training/README.md)
+[Live demo](https://huggingface.co/spaces/Arihant2409/oral-health-ai) | [Report a problem](https://github.com/ArihantKhaitan/oral-health-ai/issues) | [How it was trained](training/README.md)
 
-> **This is a screening aid, not a diagnosis.** It misses some cancers and raises some false alarms. If you have a sore
+> **This is a first check, not a diagnosis.** It misses some cancers and raises some false alarms. If you have a sore
 > that has not healed in two weeks, a lump, or a white or red patch, see a dentist or doctor whatever this app says.
 
-<img src="docs/screenshot.png" alt="Result page showing a heatmap, the closest match and the suspicious-lesion score" width="560">
+![Result page: the closest match, what to do, similarity to cancer or pre-cancer, and where the AI looked](docs/screenshot.png)
 
 ## What it does
 
-- **Names the closest match** among oral cancer, leukoplakia, oral lichen planus, submucous fibrosis, ulcers, gingivitis,
-  caries, calculus, tooth discoloration and hypodontia, or a healthy mouth.
-- **Gives a suspicious-lesion score**: cancer and the three pre-cancerous conditions added together, with an alert level.
-  It can raise an alert even when another condition is listed first.
-- **Shows where it looked**, with a heatmap over your photo.
-- **Says when it does not know.** It answers "not sure" when confidence is low, and turns away photos that are not a mouth.
-- **Checks the photo** for blur, darkness and size, and applies phone rotation.
-- **Asks about risk factors and warning signs.** A warning sign always leads to "see a dentist", whatever the photo shows.
-- **Makes a report** to save, print or show a dentist, in English or Hindi.
+- **Names the closest match** among mouth cancer, leukoplakia, oral lichen planus, submucous fibrosis, mouth ulcers,
+  gingivitis, tooth decay, tartar, tooth discoloration and missing teeth, or a healthy mouth.
+- **Shows how similar the photo is to cancer or pre-cancer**, with an alert level. It can raise an alert even when another
+  condition is named first.
+- **Shows where it looked**, over your photo.
+- **Says when it has no clear answer**, and turns away photos that are not a mouth.
+- **Checks the photo** for blur, darkness and size.
+- **Asks about warning signs and habits.** A warning sign always leads to "see a dentist", whatever the photo shows.
+- **Makes a report** to show a dentist.
 
 ## Results
 
 Scored on 590 mouth photos kept out of training. No copy of any test photo appears in training.
 
-| Measure | Result | 95% range |
+| Measure | Result | 95% range | Version 4 |
+|---|---|---|---|
+| Cancer and pre-cancer photos that raise an alert | **98%** | 96-99% | 94% |
+| Mouth cancer photos that raise an alert | **98%** (60 of 61) | 91-100% | 95% |
+| Other mouth photos that raise a false alert | **9%** | 7-13% | 5% |
+| Exact condition correct | **84%** | 80-86% | 79% |
+| Exact condition, averaged over conditions | **80%** | | 74% |
+| Photos that are not a mouth, turned away | 220 of 220 | | 220 of 220 |
+
+Photos from sources the first test did not cover:
+
+| Test | Version 5 | Version 4 |
 |---|---|---|
-| Suspicious lesions flagged (sensitivity) | **94%** | 90–96% |
-| Other photos not flagged (specificity) | **95%** | 92–97% |
-| Oral cancers flagged as suspicious | **95%** (58 of 61) | 87–98% |
-| Exact condition correct | **79%** | 76–82% |
-| Exact condition, averaged over conditions | 74% | |
-| Photos that are not a mouth, turned away | 220 of 220 | |
+| Healthy clinic close-ups called healthy (150) | **100%** | 31% |
+| Tooth decay from another collection called decay (120) | **85%** | 36% |
+| Everyday dental photos with dentists' labels: answer is among the labels (66) | 32% | 29% |
 
-It is better at "this needs a doctor" than at naming which lesion it is. Caries, discoloration, ulcers, leukoplakia and
-lichen planus are right only about 60% of the time.
+The healthy close-ups come from the same clinic as some training photos, so expect less than 100% elsewhere. The last row is
+the honest weak point: teeth with fillings, crowns or braces, or several problems at once, are still hard.
 
-**On a separate clinical set** of 302 benign and malignant lesions, never used in training, it flagged 90% of the malignant
-ones but also 44% of the benign ones (AUC 0.85). Expect false alarms on harmless lesions.
+On a separate clinical set of 302 benign and malignant lesions, never used in training, it raised an alert for 99% of the
+malignant ones and also for 79% of the benign ones. Treat an alert as "have this looked at", not as "this is cancer".
 
 ![Confusion matrix](results/confusion_matrix.png)
 
-Every number is in [results/metrics.json](results/metrics.json).
+Every number is in [results/metrics.json](results/metrics.json). Settings such as the alert level were chosen on separate validation
+photos. The rule for the alert level was made more cautious once, after a first test run showed it missing 10% of lesions.
 
-### Why this is lower than the 87% claimed by version 3
+### Why not 100%, and why version 3 claimed 87%
 
 The 10,860 images behind version 3 were mostly rotated and recoloured copies of far fewer photos, so copies of the same photo
-almost certainly sat in both training and test. It scored 90% on copied caries photos but 51% on the originals. On the same clean test photos and the original 8 conditions:
-
-| Version | Correct |
-|---|---|
-| Version 3 as deployed (a loading bug made it answer "Gingivitis" for every photo) | 11% |
-| Version 3 with the bug fixed | 55% |
-| **Version 4** | **84%** |
+almost certainly sat in both training and test. It scored 90% on copied decay photos but 51% on the originals. A loading bug also
+made the deployed version answer "Gingivitis" for every photo. Some conditions do look alike in a photo, and some public labels are
+wrong, so an honest test does not reach 100%.
 
 ## Run it
 
@@ -62,32 +67,36 @@ almost certainly sat in both training and test. It scored 90% on copied caries p
 git clone https://github.com/ArihantKhaitan/oral-health-ai.git
 cd oral-health-ai
 pip install -r requirements.txt
-streamlit run app.py
+python app.py
 ```
 
-Or with Docker:
+Then open http://localhost:8501. Or with Docker:
 
 ```bash
 docker build -t oral-health-ai .
 docker run -p 8501:8501 oral-health-ai
 ```
 
-Tests: `pip install pytest && pytest`. Update the live demo: `bash deploy_space.sh`
+Tests: `pip install pytest httpx && pytest`. Update the live demo: `bash deploy_space.sh`
 
 ## How it works
 
-EfficientNet-B0, pretrained on ImageNet and fine-tuned on public oral photos, then exported to ONNX (8 MB). It needs no
-TensorFlow or PyTorch to run and takes well under a second per photo on a CPU.
+Two networks look at every photo and their answers are averaged: ConvNeXt-Tiny and DINOv2 ViT-S, both pretrained and then
+fine-tuned on public mouth photos. They run with ONNX Runtime, 50 MB in total, and need no PyTorch or TensorFlow. A check takes about
+a second on a CPU. The heatmap comes from the ConvNeXt network's own last layer.
 
-The network ends in average pooling and one linear layer, so the heatmap is computed exactly from the model's own weights.
-Confidence is calibrated, and the alert level is chosen on validation photos to catch at least 92% of lesions.
+The website is plain HTML, CSS and JavaScript on a small Starlette server. Photos are shrunk in the browser, checked in memory and
+never saved.
 
 ```
-app.py              Streamlit interface
-oral_ai/model.py    loading, prediction, heatmap, photo checks (no Streamlit, usable from scripts)
+app.py              starts the server
+oral_ai/server.py   the page and its two endpoints
+oral_ai/model.py    loading, prediction, heatmap, photo checks (usable from scripts)
 oral_ai/content.py  all text, English and Hindi
+oral_ai/chart.py    draws the dental chart on the front page
 oral_ai/report.py   downloadable report
-model/              ONNX model and its settings
+web/                page, styles, script, fonts
+model/              the two networks and their settings
 training/           full pipeline, from download to evaluation
 results/            metrics and plots
 tests/              automated tests
@@ -105,15 +114,14 @@ print(result.top, result.confidence, result.suspicious, result.flagged)
 
 ## Limits
 
-- Tested only on public photo collections, never in a clinic or on the general public.
-- The expert-labelled lesions come from one group in China. Accuracy on Indian patients, other skin tones and other phones is
-  not established.
+- Tested only on public photo collections, never in a clinic.
+- Not tested separately on Indian patients. The expert-labelled lesions come from one group in China.
 - Photos of the same patient may exist in both training and test, because the sources do not publish patient identity.
 - A photo shows only the surface. Early cancer can be invisible.
 
 ## Licence
 
-Code: [MIT](LICENSE). The model was trained on some non-commercial sources, so use it for non-commercial purposes only.
-[Data sources and licences](training/README.md#data).
+Code: [MIT](LICENSE). Typeface: Anek by Ek Type, [SIL Open Font License](web/static/fonts/OFL.txt). The model was trained on some
+non-commercial sources, so use it for non-commercial purposes only. [Data sources and licences](training/README.md#data).
 
 Made by [Arihant Khaitan](https://github.com/ArihantKhaitan).

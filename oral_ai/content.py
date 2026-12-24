@@ -2,260 +2,241 @@
 
 TRANSLATIONS = {
     'en': {
-        # App title and navigation
-        'app_title': '🦷 Oral Health AI',
-        
-        # Risk Assessment
-        'risk_title': 'Risk Assessment',
-        'risk_subtitle': 'Answer these questions to assess your oral health risk factors',
-        'risk_tobacco': 'Do you use tobacco or gutkha?',
-        'risk_paan': 'Do you consume paan or betel?',
-        'risk_smoke': 'Do you smoke?',
-        'risk_alcohol': 'Do you consume alcohol regularly?',
-        'risk_high': 'HIGH RISK',
-        'risk_medium': 'MODERATE RISK',
-        'risk_low': 'LOW RISK',
-        'risk_high_msg': 'You have multiple risk factors for oral cancer. Regular screening is strongly recommended!',
-        'risk_medium_msg': 'You have some risk factors. Consider regular dental checkups.',
-        'risk_low_msg': 'None of these risk factors. Keep up good oral hygiene.',
-        
-        # Image Upload
-        'upload_title': 'Upload or Capture Image',
-        'upload_tab': '📁 Upload Image',
-        'camera_tab': '📷 Camera',
-        'upload_prompt': 'Upload a clear image of your mouth or teeth',
-        'camera_enable': '📷 Enable Camera',
-        'camera_disable': '❌ Disable Camera',
-        'camera_prompt': 'Position your camera to capture a clear image of the affected area',
-        'analyze_btn': '🔍 Analyze Image',
-        'analyzing': 'Analyzing your image...',
-        'clear_btn': '🗑️ Clear & Start Over',
-        
-        # Results
-        'results_title': 'Analysis Results',
-        'confidence': 'AI Confidence Score',
-        'urgency': 'Recommended Action',
-        'causes_title': 'Common Causes',
-        'treatment_title': 'Treatment Options',
-        'all_scores': 'View All Prediction Scores',
-        'heatmap_desc': 'Red and yellow areas pushed the AI towards its answer. Blue areas did not.',
-        'original_image': 'Original Image',
-        'heatmap_image': 'AI Focus Areas',
-        
-        # Footer
-        'find_dentist': 'Find Dentists Near You',
-        'disclaimer_title': 'IMPORTANT MEDICAL DISCLAIMER',
-        'disclaimer_text': 'This AI tool is intended for SCREENING PURPOSES ONLY and should not be used as a substitute for professional medical diagnosis. It misses some cancers and raises some false alarms. Always consult a qualified healthcare professional for proper diagnosis and treatment.',
-        
-        # Sidebar
+        'app_title': 'Oral Health AI',
+        'page_title': 'Oral Health AI: check a mouth sore, patch or tooth with a photo',
+        'skip': 'Skip to the photo check',
+        'nav_check': 'Check a photo',
+        'nav_conditions': 'Conditions',
+        'nav_accuracy': 'Accuracy',
         'language': 'Language',
-        'model_performance': 'Model Performance',
-        'accuracy': 'Overall Accuracy',
-        'conditions': 'Detectable Conditions',
-        
-        # Disease names
-        'disease_Oral_Cancer': 'Oral Cancer',
-        'disease_Ulcers': 'Mouth Ulcers',
-        'disease_Gingivitis': 'Gingivitis',
-        'disease_Caries': 'Dental Caries (Cavities)',
-        'disease_Calculus': 'Calculus (Tartar)',
-        'disease_Tooth Discoloration': 'Tooth Discoloration',
-        'disease_Hypodontia': 'Hypodontia',
-        'disease_Normal_Mouth': 'Healthy Mouth',
-        
-        # Misc
-        # Added in v4
-        'intro': 'Take a clear photo of your mouth and get a first check in English or Hindi. This is a screening aid, not a diagnosis.',
-        'choose_language': 'Language / भाषा',
-        'warn_title': 'Warning Signs',
-        'warn_subtitle': 'Tick anything you have right now. These matter more than any photo.',
-        'warn_sore': 'A sore or ulcer that has not healed in 2 weeks',
-        'warn_patch': 'A white or red patch that does not rub off',
-        'warn_lump': 'A lump or thickening in the mouth, cheek or neck',
-        'warn_bleed': 'Unexplained bleeding or numbness in the mouth',
-        'warn_open': 'Difficulty opening the mouth, or burning with spicy food',
-        'warn_swallow': 'Pain or difficulty when swallowing',
-        'warn_msg': 'You ticked a warning sign. Please see a dentist or doctor this week, whatever the photo result says.',
-        'enable_camera_hint': 'Press the button above to turn on the camera',
-        'photo_tips_title': 'Tips for a good photo',
-        'photo_tips': ['Use daylight or your phone flash', 'Fill the frame with the area that worries you', 'Hold still and tap to focus', 'Wipe the lens first'],
-        'selected_image': 'Selected Image',
-        'bad_image': 'This file could not be opened as a photo. Please try a JPG, PNG or WEBP.',
-        'model_missing': 'The AI model could not be loaded, so photos cannot be analysed right now.',
-        'analysis_failed': 'Something went wrong while analysing this photo. Please try again.',
-        'closest_match': 'Closest match',
-        'unsure_title': 'Not sure',
-        'unsure_msg': 'The AI could not settle on one answer for this photo. Try a closer, brighter photo. If something in your mouth worries you, see a dentist.',
-        'unsure_candidates': 'Most likely matches',
-        'not_mouth_title': 'This does not look like a mouth',
-        'not_mouth_msg': 'Please upload a close, clear photo of the inside of your mouth, your teeth or your lips.',
-        'suspicious_title': 'Suspicious-lesion score',
-        'suspicious_desc': 'How much this photo resembles cancer or a pre-cancerous condition, all four types added together.',
-        'suspicious_flag': 'Above the alert level. Please have this looked at by a dentist or doctor this week, even if another condition is listed first.',
-        'suspicious_ok': 'Below the alert level. This does not rule out cancer.',
-        'alert_level': 'alert level',
-        'quality_title': 'Photo quality',
-        'quality_small': 'The photo is very small, so detail is missing.',
+
+        'hero_title': 'Worried about something in your mouth? Take a photo.',
+        'hero_text': 'Get a first check for ten conditions, including mouth cancer and the early changes caused by tobacco, gutkha and supari. Free, in English and Hindi.',
+        'choose_photo': 'Take or choose a photo',
+        'drop_hint': 'or drop a photo here',
+        'try_another': 'Check another photo',
+        'privacy': 'Your photo is checked and then discarded. It is not saved.',
+        'not_diagnosis': 'This is a first check, not a diagnosis.',
+        'photo_tips_title': 'How to get a clear photo',
+        'photo_tips': ['Stand in daylight or use the flash.', 'Get close, so the sore, patch or tooth fills the frame.', 'Tap the screen to focus, then hold still.'],
+        'checking': 'Checking your photo',
+        'your_photo': 'Your photo',
+        'show_heat': 'Show where the AI looked',
+        'heat_help': 'Red areas counted most towards the answer. Blue areas did not count.',
+
+        'bad_image': 'This file did not open as a photo. Choose a JPG, PNG or WEBP file.',
+        'too_large': 'This photo is over 15 MB. Choose a smaller one.',
+        'analysis_failed': 'The check did not finish. Check your connection and try again.',
+        'model_missing': 'Photo checks are not available right now. Please try again later.',
+        'quality_small': 'The photo is very small.',
         'quality_dark': 'The photo is too dark.',
-        'quality_bright': 'The photo is overexposed.',
+        'quality_bright': 'The photo is too bright.',
         'quality_blur': 'The photo looks blurry.',
-        'quality_retake': 'The result may be unreliable. A better photo is worth taking.',
+        'quality_retake': 'The answer may be wrong. Take a clearer photo if you can.',
+
+        'result_title': 'Result',
+        'closest_match': 'The closest match is',
+        'match_strength': 'Match',
+        'what_to_do': 'What to do',
+        'unsure_title': 'No clear answer',
+        'unsure_msg': 'The photo could match more than one condition. Try again closer and in better light. If something in your mouth worries you, show it to a dentist.',
+        'not_mouth_title': 'This does not look like a mouth',
+        'not_mouth_msg': 'Choose a close photo of the inside of your mouth, your teeth or your lips.',
+        'suspicious_title': 'Similarity to cancer or pre-cancer',
+        'suspicious_flag': 'This is above the alert level. Show it to a dentist or doctor this week, even if another condition is named above.',
+        'suspicious_ok': 'This is below the alert level. It does not rule out cancer.',
+        'alert_level': 'Alert level',
+        'all_scores': 'All conditions compared',
         'signs_shown': 'Typical signs',
-        'legend_high': 'High attention',
-        'legend_mid': 'Medium attention',
-        'legend_low': 'Low attention',
-        'download_report': 'Download report',
-        'report_title': 'Oral screening report',
-        'report_scores': 'Closest matches',
+        'causes_title': 'Common causes',
+        'treatment_title': 'How it is treated',
+        'find_dentist': 'Find a dentist near you',
+        'download_report': 'Download report for your dentist',
+
+        'questions_title': 'Two questions a dentist would ask',
+        'questions_text': 'Your answers are added to the report. They do not change the photo result.',
+        'warn_title': 'Have you noticed any of these?',
+        'warn_sore': 'A sore or ulcer that has not healed in two weeks',
+        'warn_patch': 'A white or red patch that does not rub off',
+        'warn_lump': 'A lump or thick area in the mouth, cheek or neck',
+        'warn_bleed': 'Bleeding or numbness with no clear reason',
+        'warn_open': 'The mouth not opening fully, or burning with spicy food',
+        'warn_swallow': 'Pain or difficulty swallowing',
+        'warn_msg': 'See a dentist or doctor this week, whatever the photo result says. These signs need to be looked at in person.',
+        'risk_title': 'Do you use any of these?',
+        'risk_tobacco': 'Chewing tobacco, gutkha or khaini',
+        'risk_paan': 'Paan, supari or pan masala',
+        'risk_smoke': 'Cigarettes, bidi or hookah',
+        'risk_alcohol': 'Alcohol, regularly',
+        'risk_msg_one': 'This raises the risk of mouth cancer. Have your mouth checked by a dentist once a year.',
+        'risk_msg_many': 'Together these raise the risk of mouth cancer much more than one alone. Have your mouth checked by a dentist every six months.',
+        'quit_line': 'To stop tobacco, call the free National Tobacco Quitline on 1800-11-2356.',
+
+        'conditions_title': 'What it checks for',
+        'conditions_text': 'Grouped by how soon to see someone.',
+        'group_high': 'See someone this week',
+        'group_medium': 'See a dentist within two weeks',
+        'group_low': 'Mention at your next dental visit',
+
+        'accuracy_title': 'How often it is right',
+        'accuracy_text': 'Measured on {photos} mouth photos the AI had never seen, with copies removed.',
+        'acc_caught': 'Out of 100 photos of cancer or pre-cancer, it raises an alert for {n}.',
+        'acc_false': 'Out of 100 other mouth photos, it raises a false alert for {n}.',
+        'acc_exact': 'Out of 100 photos, it names the exact condition for {n}.',
+        'acc_table': 'Exact condition named correctly, by condition',
+        'acc_condition': 'Condition',
+        'acc_right': 'Correct',
+        'acc_photos': 'Photos tested',
+        'limits_title': 'Where it falls short',
+        'limits': ['It has been tested on photo collections, not on patients in a clinic.', 'Most harmless lesions raise an alert too. Only an examination can tell them apart.', 'It is often wrong about teeth with fillings, crowns or braces, or several problems at once.', 'It has not been tested separately on Indian patients.', 'A photo shows only the surface. Early cancer can be invisible.'],
+
+        'disclaimer_text': 'Oral Health AI is a screening aid and does not replace an examination by a dentist or doctor. It misses some cancers and raises some false alarms.',
+        'made_by': 'Made by Arihant Khaitan',
+        'source_code': 'Source code',
+        'report_bug': 'Report a problem',
+
+        'report_title': 'Mouth photo check',
         'report_date': 'Date',
-        'report_risk': 'Risk factors reported',
-        'report_warn': 'Warning signs reported',
+        'report_scores': 'Closest matches',
+        'report_risk': 'Habits reported',
+        'report_warn': 'Signs reported',
         'report_none': 'None reported',
-        'report_note': 'Show this page to your dentist. To save it as a PDF, open it and choose Print, then Save as PDF.',
-        'privacy': 'Your photo is analysed in memory and is not saved by this app.',
-        'balanced_accuracy': 'Average per condition',
-        'cancer_sens': 'Suspicious lesions caught',
-        'healthy_spec': 'Other photos not flagged',
-        'metrics_note': 'Measured on photos kept out of training, with duplicate copies removed.',
-        'tested_on': 'Test photos',
-        'links': 'Links',
-        'disease_Leukoplakia': 'Leukoplakia (white patch)',
-        'disease_Lichen_Planus': 'Oral Lichen Planus',
-        'disease_Submucous_Fibrosis': 'Oral Submucous Fibrosis',
+        'heatmap_image': 'Where the AI looked',
+
+        'disease_Oral_Cancer': 'Mouth cancer',
+        'disease_Leukoplakia': 'Leukoplakia',
+        'disease_Lichen_Planus': 'Oral lichen planus',
+        'disease_Submucous_Fibrosis': 'Oral submucous fibrosis',
+        'disease_Ulcers': 'Mouth ulcer',
+        'disease_Gingivitis': 'Gingivitis',
+        'disease_Caries': 'Tooth decay',
+        'disease_Calculus': 'Tartar',
+        'disease_Tooth Discoloration': 'Tooth discoloration',
+        'disease_Hypodontia': 'Missing teeth',
+        'disease_Normal_Mouth': 'Healthy mouth',
         'disease_Not_A_Mouth': 'Not a mouth photo',
     },
-    
     'hi': {
-        # App title and navigation
-        'app_title': '🦷 मौखिक स्वास्थ्य AI',
-        
-        # Risk Assessment
-        'risk_title': 'जोखिम मूल्यांकन',
-        'risk_subtitle': 'अपने मौखिक स्वास्थ्य जोखिम कारकों का आकलन करने के लिए इन प्रश्नों का उत्तर दें',
-        'risk_tobacco': 'क्या आप तंबाकू या गुटखा का उपयोग करते हैं?',
-        'risk_paan': 'क्या आप पान या सुपारी खाते हैं?',
-        'risk_smoke': 'क्या आप धूम्रपान करते हैं?',
-        'risk_alcohol': 'क्या आप नियमित रूप से शराब पीते हैं?',
-        'risk_high': 'उच्च जोखिम',
-        'risk_medium': 'मध्यम जोखिम',
-        'risk_low': 'कम जोखिम',
-        'risk_high_msg': 'आपके पास मुंह के कैंसर के कई जोखिम कारक हैं। नियमित जांच की दृढ़ता से अनुशंसा की जाती है!',
-        'risk_medium_msg': 'आपके पास कुछ जोखिम कारक हैं। नियमित दंत जांच पर विचार करें।',
-        'risk_low_msg': 'बहुत बढ़िया! कोई प्रमुख जोखिम कारक नहीं। अच्छी मौखिक स्वच्छता बनाए रखें!',
-        
-        # Image Upload
-        'upload_title': 'छवि अपलोड या कैप्चर करें',
-        'upload_tab': '📁 छवि अपलोड',
-        'camera_tab': '📷 कैमरा',
-        'upload_prompt': 'अपने मुंह या दांतों की एक स्पष्ट छवि अपलोड करें',
-        'camera_enable': '📷 कैमरा चालू करें',
-        'camera_disable': '❌ कैमरा बंद करें',
-        'camera_prompt': 'प्रभावित क्षेत्र की स्पष्ट छवि लेने के लिए अपना कैमरा स्थित करें',
-        'analyze_btn': '🔍 छवि का विश्लेषण करें',
-        'analyzing': 'आपकी छवि का विश्लेषण किया जा रहा है...',
-        'clear_btn': '🗑️ साफ़ करें और फिर से शुरू करें',
-        
-        # Results
-        'results_title': 'विश्लेषण परिणाम',
-        'confidence': 'AI विश्वास स्कोर',
-        'urgency': 'अनुशंसित कार्रवाई',
-        'causes_title': 'सामान्य कारण',
-        'treatment_title': 'उपचार विकल्प',
-        'all_scores': 'सभी भविष्यवाणी स्कोर देखें',
-        'heatmap_desc': 'लाल और पीले हिस्सों ने AI को इस उत्तर की ओर बढ़ाया। नीले हिस्सों ने नहीं।',
-        'original_image': 'मूल छवि',
-        'heatmap_image': 'AI फोकस क्षेत्र',
-        
-        # Footer
-        'find_dentist': 'अपने पास दंत चिकित्सक खोजें',
-        'disclaimer_title': 'महत्वपूर्ण चिकित्सा अस्वीकरण',
-        'disclaimer_text': 'यह AI उपकरण केवल स्क्रीनिंग उद्देश्यों के लिए है और पेशेवर चिकित्सा निदान का विकल्प नहीं है। यह कुछ कैंसर छोड़ सकता है और कुछ गलत चेतावनियां दे सकता है। उचित निदान और उपचार के लिए हमेशा योग्य स्वास्थ्य पेशेवर से परामर्श करें।',
-        
-        # Sidebar
+        'app_title': 'Oral Health AI',
+        'page_title': 'Oral Health AI: फोटो से मुंह के घाव, धब्बे या दांत की जांच',
+        'skip': 'सीधे फोटो जांच पर जाएं',
+        'nav_check': 'फोटो जांचें',
+        'nav_conditions': 'बीमारियां',
+        'nav_accuracy': 'सटीकता',
         'language': 'भाषा',
-        'model_performance': 'मॉडल प्रदर्शन',
-        'accuracy': 'समग्र सटीकता',
-        'conditions': 'पता लगाने योग्य स्थितियां',
-        
-        # Disease names
-        'disease_Oral_Cancer': 'मुंह का कैंसर',
-        'disease_Ulcers': 'मुंह के छाले',
-        'disease_Gingivitis': 'मसूड़ों की सूजन',
-        'disease_Caries': 'दांतों की सड़न (कैविटी)',
-        'disease_Calculus': 'कैलकुलस (टार्टर)',
-        'disease_Tooth Discoloration': 'दांतों का मलिनकिरण',
-        'disease_Hypodontia': 'हाइपोडोंटिया',
-        'disease_Normal_Mouth': 'स्वस्थ मुंह',
-        
-        # Misc
-        # Added in v4
-        'intro': 'अपने मुंह की साफ़ फोटो लें और हिंदी या अंग्रेज़ी में शुरुआती जांच पाएं। यह केवल स्क्रीनिंग में मदद करता है, निदान नहीं है।',
-        'choose_language': 'Language / भाषा',
-        'warn_title': 'चेतावनी के संकेत',
-        'warn_subtitle': 'जो अभी आपको है, उस पर टिक करें। ये किसी भी फोटो से ज़्यादा मायने रखते हैं।',
-        'warn_sore': 'घाव या छाला जो 2 सप्ताह में ठीक नहीं हुआ',
-        'warn_patch': 'सफेद या लाल धब्बा जो रगड़ने से नहीं हटता',
-        'warn_lump': 'मुंह, गाल या गर्दन में गांठ या मोटापन',
-        'warn_bleed': 'मुंह में बिना कारण खून आना या सुन्नपन',
-        'warn_open': 'मुंह खोलने में कठिनाई, या मसालेदार खाने से जलन',
-        'warn_swallow': 'निगलने में दर्द या कठिनाई',
-        'warn_msg': 'आपने चेतावनी का संकेत चुना है। फोटो का परिणाम कुछ भी हो, इसी सप्ताह दंत चिकित्सक या डॉक्टर से मिलें।',
-        'enable_camera_hint': 'कैमरा चालू करने के लिए ऊपर का बटन दबाएं',
-        'photo_tips_title': 'अच्छी फोटो के लिए सुझाव',
-        'photo_tips': ['दिन की रोशनी या फोन की फ्लैश का उपयोग करें', 'जिस जगह की चिंता है, उसे फ्रेम में पूरा भरें', 'फोन स्थिर रखें और फोकस के लिए टैप करें', 'पहले लेंस साफ़ करें'],
-        'selected_image': 'चुनी गई छवि',
-        'bad_image': 'यह फ़ाइल फोटो के रूप में नहीं खुली। कृपया JPG, PNG या WEBP आज़माएं।',
-        'model_missing': 'AI मॉडल लोड नहीं हो सका, इसलिए अभी फोटो की जांच नहीं हो सकती।',
-        'analysis_failed': 'फोटो की जांच में कुछ गड़बड़ी हुई। कृपया फिर से प्रयास करें।',
-        'closest_match': 'सबसे मिलती-जुलती स्थिति',
-        'unsure_title': 'निश्चित नहीं',
-        'unsure_msg': 'AI इस फोटो के लिए एक उत्तर तय नहीं कर सका। पास से और अच्छी रोशनी में फोटो लें। मुंह में कुछ चिंताजनक लगे तो दंत चिकित्सक से मिलें।',
-        'unsure_candidates': 'सबसे संभावित स्थितियां',
-        'not_mouth_title': 'यह मुंह की फोटो नहीं लगती',
-        'not_mouth_msg': 'कृपया मुंह के अंदर, दांतों या होंठों की पास से ली गई साफ़ फोटो अपलोड करें।',
-        'suspicious_title': 'संदिग्ध घाव स्कोर',
-        'suspicious_desc': 'यह फोटो कैंसर या कैंसर-पूर्व स्थिति से कितनी मिलती है, चारों प्रकार जोड़कर।',
-        'suspicious_flag': 'चेतावनी स्तर से ऊपर। पहले कोई दूसरी स्थिति दिखे तब भी इसी सप्ताह दंत चिकित्सक या डॉक्टर को दिखाएं।',
-        'suspicious_ok': 'चेतावनी स्तर से नीचे। इससे कैंसर की संभावना समाप्त नहीं होती।',
-        'alert_level': 'चेतावनी स्तर',
-        'quality_title': 'फोटो की गुणवत्ता',
-        'quality_small': 'फोटो बहुत छोटी है, इसलिए बारीकियां नहीं दिखतीं।',
-        'quality_dark': 'फोटो बहुत अंधेरी है।',
+
+        'hero_title': 'मुंह में कुछ ठीक नहीं लग रहा? एक फोटो लें।',
+        'hero_text': 'दस स्थितियों की शुरुआती जांच पाएं, जिनमें मुंह का कैंसर और तंबाकू, गुटखा व सुपारी से होने वाले शुरुआती बदलाव शामिल हैं। मुफ़्त, हिंदी और अंग्रेज़ी में।',
+        'choose_photo': 'फोटो लें या चुनें',
+        'drop_hint': 'या फोटो यहां छोड़ें',
+        'try_another': 'दूसरी फोटो जांचें',
+        'privacy': 'फोटो जांच के बाद हटा दी जाती है। इसे सेव नहीं किया जाता।',
+        'not_diagnosis': 'यह शुरुआती जांच है, निदान नहीं।',
+        'photo_tips_title': 'साफ़ फोटो कैसे लें',
+        'photo_tips': ['दिन की रोशनी में खड़े हों या फ्लैश चालू करें।', 'पास से लें, ताकि घाव, धब्बा या दांत फ्रेम में पूरा दिखे।', 'फोकस के लिए स्क्रीन पर टैप करें, फिर फोन स्थिर रखें।'],
+        'checking': 'फोटो की जांच हो रही है',
+        'your_photo': 'आपकी फोटो',
+        'show_heat': 'दिखाएं कि AI ने कहां देखा',
+        'heat_help': 'लाल हिस्सों का उत्तर पर सबसे ज़्यादा असर पड़ा। नीले हिस्सों का नहीं।',
+
+        'bad_image': 'यह फ़ाइल फोटो के रूप में नहीं खुली। JPG, PNG या WEBP फ़ाइल चुनें।',
+        'too_large': 'यह फोटो 15 MB से बड़ी है। छोटी फोटो चुनें।',
+        'analysis_failed': 'जांच पूरी नहीं हुई। इंटरनेट देखें और फिर कोशिश करें।',
+        'model_missing': 'अभी फोटो की जांच उपलब्ध नहीं है। थोड़ी देर बाद कोशिश करें।',
+        'quality_small': 'फोटो बहुत छोटी है।',
+        'quality_dark': 'फोटो में रोशनी बहुत कम है।',
         'quality_bright': 'फोटो में रोशनी बहुत ज़्यादा है।',
         'quality_blur': 'फोटो धुंधली लगती है।',
-        'quality_retake': 'परिणाम गलत हो सकता है। बेहतर फोटो लेना अच्छा रहेगा।',
-        'signs_shown': 'सामान्य संकेत',
-        'legend_high': 'अधिक ध्यान',
-        'legend_mid': 'मध्यम ध्यान',
-        'legend_low': 'कम ध्यान',
-        'download_report': 'रिपोर्ट डाउनलोड करें',
-        'report_title': 'मौखिक जांच रिपोर्ट',
-        'report_scores': 'सबसे मिलती-जुलती स्थितियां',
+        'quality_retake': 'उत्तर गलत हो सकता है। हो सके तो साफ़ फोटो लें।',
+
+        'result_title': 'परिणाम',
+        'closest_match': 'सबसे ज़्यादा मेल',
+        'match_strength': 'मेल',
+        'what_to_do': 'क्या करें',
+        'unsure_title': 'साफ़ उत्तर नहीं मिला',
+        'unsure_msg': 'यह फोटो एक से ज़्यादा स्थितियों से मेल खाती है। और पास से, अच्छी रोशनी में फिर कोशिश करें। मुंह में कुछ चिंता की बात लगे तो दंत चिकित्सक को दिखाएं।',
+        'not_mouth_title': 'यह मुंह की फोटो नहीं लगती',
+        'not_mouth_msg': 'मुंह के अंदर, दांतों या होंठों की पास से ली गई फोटो चुनें।',
+        'suspicious_title': 'कैंसर या कैंसर से पहले की स्थिति से समानता',
+        'suspicious_flag': 'यह चेतावनी स्तर से ऊपर है। ऊपर कोई दूसरी स्थिति लिखी हो तब भी इसी सप्ताह दंत चिकित्सक या डॉक्टर को दिखाएं।',
+        'suspicious_ok': 'यह चेतावनी स्तर से नीचे है। इससे कैंसर की संभावना खत्म नहीं होती।',
+        'alert_level': 'चेतावनी स्तर',
+        'all_scores': 'सभी स्थितियों की तुलना',
+        'signs_shown': 'सामान्य लक्षण',
+        'causes_title': 'सामान्य कारण',
+        'treatment_title': 'इलाज कैसे होता है',
+        'find_dentist': 'अपने पास दंत चिकित्सक खोजें',
+        'download_report': 'दंत चिकित्सक के लिए रिपोर्ट डाउनलोड करें',
+
+        'questions_title': 'दो सवाल जो दंत चिकित्सक पूछेंगे',
+        'questions_text': 'आपके जवाब रिपोर्ट में जुड़ जाते हैं। इनसे फोटो का परिणाम नहीं बदलता।',
+        'warn_title': 'क्या आपने इनमें से कुछ देखा है?',
+        'warn_sore': 'घाव या छाला जो दो सप्ताह में ठीक नहीं हुआ',
+        'warn_patch': 'सफेद या लाल धब्बा जो रगड़ने से नहीं हटता',
+        'warn_lump': 'मुंह, गाल या गर्दन में गांठ या मोटापन',
+        'warn_bleed': 'बिना किसी साफ़ कारण के खून आना या सुन्नपन',
+        'warn_open': 'मुंह पूरा न खुलना, या मसालेदार खाने से जलन',
+        'warn_swallow': 'निगलने में दर्द या कठिनाई',
+        'warn_msg': 'फोटो का परिणाम कुछ भी हो, इसी सप्ताह दंत चिकित्सक या डॉक्टर से मिलें। इन लक्षणों की सामने से जांच जरूरी है।',
+        'risk_title': 'क्या आप इनमें से कुछ लेते हैं?',
+        'risk_tobacco': 'चबाने वाला तंबाकू, गुटखा या खैनी',
+        'risk_paan': 'पान, सुपारी या पान मसाला',
+        'risk_smoke': 'सिगरेट, बीड़ी या हुक्का',
+        'risk_alcohol': 'नियमित रूप से शराब',
+        'risk_msg_one': 'इससे मुंह के कैंसर का खतरा बढ़ता है। साल में एक बार दंत चिकित्सक से मुंह की जांच करवाएं।',
+        'risk_msg_many': 'इन्हें साथ लेने से मुंह के कैंसर का खतरा और भी ज़्यादा बढ़ता है। हर छह महीने में दंत चिकित्सक से मुंह की जांच करवाएं।',
+        'quit_line': 'तंबाकू छोड़ने के लिए राष्ट्रीय तंबाकू क्विटलाइन 1800-11-2356 पर मुफ़्त कॉल करें।',
+
+        'conditions_title': 'यह किन स्थितियों की जांच करता है',
+        'conditions_text': 'डॉक्टर को कितनी जल्दी दिखाना है, उस हिसाब से।',
+        'group_high': 'इसी सप्ताह दिखाएं',
+        'group_medium': 'दो सप्ताह में दंत चिकित्सक को दिखाएं',
+        'group_low': 'दंत चिकित्सक के अगले दौरे पर बताएं',
+
+        'accuracy_title': 'यह कितनी बार सही होता है',
+        'accuracy_text': 'मुंह की {photos} फोटो पर मापा गया, जिन्हें AI ने पहले कभी नहीं देखा था। एक जैसी फोटो हटा दी गई थीं।',
+        'acc_caught': 'कैंसर या कैंसर से पहले की 100 फोटो में से यह {n} पर चेतावनी देता है।',
+        'acc_false': 'मुंह की 100 दूसरी फोटो में से यह {n} पर गलत चेतावनी देता है।',
+        'acc_exact': '100 फोटो में से यह {n} में सही स्थिति का नाम बताता है।',
+        'acc_table': 'हर स्थिति में सही नाम बताने की दर',
+        'acc_condition': 'स्थिति',
+        'acc_right': 'सही',
+        'acc_photos': 'जांची गई फोटो',
+        'limits_title': 'इसकी सीमाएं',
+        'limits': ['इसे फोटो संग्रहों पर जांचा गया है, क्लिनिक में मरीजों पर नहीं।', 'ज़्यादातर साधारण घावों पर भी चेतावनी आ जाती है। फर्क केवल डॉक्टर की जांच से पता चलता है।', 'फिलिंग, क्राउन या ब्रेसेस वाले दांतों पर, या कई समस्याएं एक साथ होने पर, यह अक्सर गलत होता है।', 'इसे भारतीय मरीजों पर अलग से नहीं जांचा गया है।', 'फोटो में केवल ऊपरी सतह दिखती है। शुरुआती कैंसर दिखाई न दे, ऐसा हो सकता है।'],
+
+        'disclaimer_text': 'Oral Health AI शुरुआती जांच में मदद करता है। यह दंत चिकित्सक या डॉक्टर की जांच की जगह नहीं ले सकता। यह कुछ कैंसर छोड़ सकता है और कुछ गलत चेतावनियां दे सकता है।',
+        'made_by': 'Arihant Khaitan द्वारा बनाया गया',
+        'source_code': 'सोर्स कोड',
+        'report_bug': 'समस्या बताएं',
+
+        'report_title': 'मुंह की फोटो जांच',
         'report_date': 'तारीख',
-        'report_risk': 'बताए गए जोखिम कारक',
-        'report_warn': 'बताए गए चेतावनी संकेत',
+        'report_scores': 'सबसे ज़्यादा मेल',
+        'report_risk': 'बताई गई आदतें',
+        'report_warn': 'बताए गए लक्षण',
         'report_none': 'कोई नहीं',
-        'report_note': 'यह पेज अपने दंत चिकित्सक को दिखाएं। PDF बनाने के लिए इसे खोलें, Print चुनें, फिर Save as PDF।',
-        'privacy': 'आपकी फोटो की जांच केवल मेमोरी में होती है और यह ऐप उसे सेव नहीं करता।',
-        'balanced_accuracy': 'प्रति स्थिति औसत',
-        'cancer_sens': 'पकड़े गए संदिग्ध घाव',
-        'healthy_spec': 'बिना चेतावनी वाली अन्य फोटो',
-        'metrics_note': 'प्रशिक्षण से अलग रखी गई फोटो पर मापा गया, डुप्लिकेट हटाकर।',
-        'tested_on': 'परीक्षण फोटो',
-        'links': 'लिंक',
-        'disease_Leukoplakia': 'ल्यूकोप्लाकिया (सफेद धब्बा)',
+        'heatmap_image': 'AI ने कहां देखा',
+
+        'disease_Oral_Cancer': 'मुंह का कैंसर',
+        'disease_Leukoplakia': 'ल्यूकोप्लाकिया',
         'disease_Lichen_Planus': 'ओरल लाइकेन प्लेनस',
         'disease_Submucous_Fibrosis': 'ओरल सबम्यूकस फाइब्रोसिस',
+        'disease_Ulcers': 'मुंह का छाला',
+        'disease_Gingivitis': 'मसूड़ों की सूजन',
+        'disease_Caries': 'दांतों की सड़न',
+        'disease_Calculus': 'टार्टर',
+        'disease_Tooth Discoloration': 'दांतों का रंग बदलना',
+        'disease_Hypodontia': 'गायब दांत',
+        'disease_Normal_Mouth': 'स्वस्थ मुंह',
         'disease_Not_A_Mouth': 'मुंह की फोटो नहीं',
-    }
+    },
 }
 
 
 DISEASE_DATABASE = {
     'Oral_Cancer': {
         'en': {
-            'name': 'Oral Cancer',
-            'emoji': '🚨',
             'risk_level': 'high',
             'description': 'Oral cancer is a serious condition where malignant cells form in the tissues of the mouth or throat. Early detection significantly improves survival rates.',
             'symptoms': [
@@ -291,8 +272,6 @@ DISEASE_DATABASE = {
             'urgency': 'Urgent - See a dentist, ENT doctor or oral surgeon within the next few days. Only an examination and biopsy can confirm or rule out cancer.'
         },
         'hi': {
-            'name': 'मुंह का कैंसर',
-            'emoji': '🚨',
             'risk_level': 'high',
             'description': 'मुंह का कैंसर एक गंभीर स्थिति है जहां मुंह या गले के ऊतकों में घातक कोशिकाएं बनती हैं। जल्दी पता लगाने से जीवित रहने की दर में काफी सुधार होता है।',
             'symptoms': [
@@ -331,7 +310,7 @@ DISEASE_DATABASE = {
     
     'Leukoplakia': {
         'en': {
-            'name': 'Leukoplakia (white patch)', 'emoji': '⚠️', 'risk_level': 'high',
+            'risk_level': 'high',
             'description': 'Leukoplakia is a white patch in the mouth that cannot be rubbed off and has no other explanation. Most patches never become cancer, but some do, so every one needs to be examined.',
             'symptoms': ['White or grey patch that does not wipe away', 'Patch may be flat, thick or rough', 'Usually on the cheek, gum, tongue or floor of the mouth', 'Often painless', 'Red areas within the patch are a more serious sign'],
             'causes': ['Chewing or smoking tobacco', 'Paan, gutkha and areca nut (supari)', 'Heavy alcohol use', 'Constant rubbing from a sharp tooth or denture'],
@@ -339,7 +318,7 @@ DISEASE_DATABASE = {
             'urgency': 'See a dentist or oral medicine specialist this week. Ask whether a biopsy is needed.'
         },
         'hi': {
-            'name': 'ल्यूकोप्लाकिया (सफेद धब्बा)', 'emoji': '⚠️', 'risk_level': 'high',
+            'risk_level': 'high',
             'description': 'ल्यूकोप्लाकिया मुंह में ऐसा सफेद धब्बा है जो रगड़ने से नहीं हटता और जिसका कोई और कारण नहीं मिलता। ज़्यादातर धब्बे कैंसर नहीं बनते, लेकिन कुछ बन सकते हैं, इसलिए हर धब्बे की जांच जरूरी है।',
             'symptoms': ['सफेद या भूरा धब्बा जो पोंछने से नहीं हटता', 'धब्बा सपाट, मोटा या खुरदरा हो सकता है', 'अक्सर गाल, मसूड़े, जीभ या जीभ के नीचे', 'अक्सर दर्द नहीं होता', 'धब्बे में लाल हिस्सा ज़्यादा गंभीर संकेत है'],
             'causes': ['तंबाकू चबाना या धूम्रपान', 'पान, गुटखा और सुपारी', 'अत्यधिक शराब', 'नुकीले दांत या डेन्चर की लगातार रगड़'],
@@ -350,7 +329,7 @@ DISEASE_DATABASE = {
 
     'Lichen_Planus': {
         'en': {
-            'name': 'Oral Lichen Planus', 'emoji': '⚠️', 'risk_level': 'medium',
+            'risk_level': 'medium',
             'description': 'Oral lichen planus is a long-term inflammation of the mouth lining caused by the immune system. It is not contagious. A small number of cases turn into cancer over many years, so it needs regular checks.',
             'symptoms': ['Lacy white lines, often on both cheeks', 'Red, swollen or sore areas', 'Burning with hot, sour or spicy food', 'Open sores in more severe cases', 'Tender, peeling gums'],
             'causes': ['Immune system reaction, exact cause unknown', 'Reaction to some medicines', 'Reaction to some dental filling materials', 'Linked with hepatitis C in some people'],
@@ -358,7 +337,7 @@ DISEASE_DATABASE = {
             'urgency': 'See a dentist or oral medicine specialist within 1-2 weeks, sooner if there are open sores.'
         },
         'hi': {
-            'name': 'ओरल लाइकेन प्लेनस', 'emoji': '⚠️', 'risk_level': 'medium',
+            'risk_level': 'medium',
             'description': 'ओरल लाइकेन प्लेनस मुंह की परत की लंबे समय तक रहने वाली सूजन है, जो प्रतिरक्षा प्रणाली के कारण होती है। यह फैलने वाली बीमारी नहीं है। कई वर्षों में कुछ मामलों में कैंसर बन सकता है, इसलिए नियमित जांच जरूरी है।',
             'symptoms': ['जाली जैसी सफेद लकीरें, अक्सर दोनों गालों पर', 'लाल, सूजे या दर्द वाले हिस्से', 'गर्म, खट्टे या मसालेदार खाने से जलन', 'गंभीर मामलों में खुले घाव', 'मसूड़ों में दर्द और परत उतरना'],
             'causes': ['प्रतिरक्षा प्रणाली की प्रतिक्रिया, सही कारण अज्ञात', 'कुछ दवाओं की प्रतिक्रिया', 'दांत भरने की कुछ सामग्री की प्रतिक्रिया', 'कुछ लोगों में हेपेटाइटिस C से संबंध'],
@@ -369,7 +348,7 @@ DISEASE_DATABASE = {
 
     'Submucous_Fibrosis': {
         'en': {
-            'name': 'Oral Submucous Fibrosis', 'emoji': '⚠️', 'risk_level': 'high',
+            'risk_level': 'high',
             'description': 'Oral submucous fibrosis (OSMF) makes the lining of the mouth stiff and pale, so the mouth opens less and less. It is strongly linked to supari and gutkha, and it can turn into cancer.',
             'symptoms': ['Mouth does not open as wide as before', 'Burning with spicy food', 'Pale, white or marbled lining of the cheeks', 'Tight bands felt inside the cheeks', 'Stiff tongue, or trouble whistling or blowing'],
             'causes': ['Areca nut (supari) in any form', 'Gutkha and pan masala', 'Paan, with or without tobacco', 'Poor nutrition and iron or vitamin deficiency'],
@@ -377,7 +356,7 @@ DISEASE_DATABASE = {
             'urgency': 'Stop supari and gutkha today, and see a dentist or oral surgeon this week.'
         },
         'hi': {
-            'name': 'ओरल सबम्यूकस फाइब्रोसिस', 'emoji': '⚠️', 'risk_level': 'high',
+            'risk_level': 'high',
             'description': 'ओरल सबम्यूकस फाइब्रोसिस (OSMF) में मुंह की अंदरूनी परत सख्त और फीकी हो जाती है, जिससे मुंह कम खुलने लगता है। इसका सुपारी और गुटखे से गहरा संबंध है और यह कैंसर में बदल सकता है।',
             'symptoms': ['मुंह पहले जितना नहीं खुलता', 'मसालेदार खाने से जलन', 'गालों की अंदरूनी परत फीकी, सफेद या संगमरमर जैसी', 'गालों के अंदर सख्त पट्टियां महसूस होना', 'जीभ में अकड़न, सीटी बजाने या फूंकने में कठिनाई'],
             'causes': ['किसी भी रूप में सुपारी', 'गुटखा और पान मसाला', 'पान, तंबाकू के साथ या बिना', 'खराब पोषण, आयरन या विटामिन की कमी'],
@@ -388,8 +367,6 @@ DISEASE_DATABASE = {
 
     'Ulcers': {
         'en': {
-            'name': 'Mouth Ulcers (Canker Sores)',
-            'emoji': '⚠️',
             'risk_level': 'medium',
             'description': 'Mouth ulcers are painful sores that appear inside the mouth. Most heal within 1-2 weeks without treatment, but persistent ulcers need evaluation.',
             'symptoms': [
@@ -425,8 +402,6 @@ DISEASE_DATABASE = {
             'urgency': 'Monitor closely - See a dentist if ulcer persists beyond 2 weeks or recurs frequently.'
         },
         'hi': {
-            'name': 'मुंह के छाले',
-            'emoji': '⚠️',
             'risk_level': 'medium',
             'description': 'मुंह के छाले दर्दनाक घाव हैं जो मुंह के अंदर दिखाई देते हैं। अधिकांश 1-2 सप्ताह में बिना उपचार के ठीक हो जाते हैं।',
             'symptoms': [
@@ -465,8 +440,6 @@ DISEASE_DATABASE = {
     
     'Gingivitis': {
         'en': {
-            'name': 'Gingivitis (Gum Disease)',
-            'emoji': '⚠️',
             'risk_level': 'medium',
             'description': 'Gingivitis is inflammation of the gums caused by bacterial infection. If left untreated, it can progress to periodontitis and eventual tooth loss.',
             'symptoms': [
@@ -502,8 +475,6 @@ DISEASE_DATABASE = {
             'urgency': 'Schedule dental visit within 1-2 weeks for professional evaluation and cleaning.'
         },
         'hi': {
-            'name': 'मसूड़ों की सूजन (जिंजिवाइटिस)',
-            'emoji': '⚠️',
             'risk_level': 'medium',
             'description': 'मसूड़े की सूजन बैक्टीरिया के संक्रमण के कारण होती है। अनुपचारित छोड़ने पर यह पेरियोडोंटाइटिस में बदल सकती है।',
             'symptoms': [
@@ -542,8 +513,6 @@ DISEASE_DATABASE = {
     
     'Caries': {
         'en': {
-            'name': 'Dental Caries (Cavities)',
-            'emoji': '⚠️',
             'risk_level': 'medium',
             'description': 'Dental caries (cavities) are permanently damaged areas in teeth that develop into tiny holes. They are among the world\'s most common health problems.',
             'symptoms': [
@@ -579,8 +548,6 @@ DISEASE_DATABASE = {
             'urgency': 'Schedule dental appointment within 1-2 weeks to prevent further decay and complications.'
         },
         'hi': {
-            'name': 'दांतों की सड़न (कैविटी)',
-            'emoji': '⚠️',
             'risk_level': 'medium',
             'description': 'दंत क्षय (कैविटी) दांतों में स्थायी रूप से क्षतिग्रस्त क्षेत्र हैं जो छोटे छेद बन जाते हैं। ये दुनिया की सबसे आम स्वास्थ्य समस्याओं में से एक है।',
             'symptoms': [
@@ -619,8 +586,6 @@ DISEASE_DATABASE = {
     
     'Calculus': {
         'en': {
-            'name': 'Calculus (Tartar)',
-            'emoji': '📋',
             'risk_level': 'low',
             'description': 'Calculus (tartar) is hardened dental plaque that has mineralized on teeth. It cannot be removed by regular brushing and requires professional cleaning.',
             'symptoms': [
@@ -656,8 +621,6 @@ DISEASE_DATABASE = {
             'urgency': 'Schedule professional dental cleaning within 1 month to prevent gum disease.'
         },
         'hi': {
-            'name': 'कैलकुलस (टार्टर)',
-            'emoji': '📋',
             'risk_level': 'low',
             'description': 'कैलकुलस (टार्टर) कठोर दंत पट्टिका है जो दांतों पर खनिज हो गई है। इसे नियमित ब्रश से नहीं हटाया जा सकता।',
             'symptoms': [
@@ -696,8 +659,6 @@ DISEASE_DATABASE = {
     
     'Tooth Discoloration': {
         'en': {
-            'name': 'Tooth Discoloration',
-            'emoji': '📋',
             'risk_level': 'low',
             'description': 'Tooth discoloration refers to staining or color changes in teeth. It can be extrinsic (surface stains) or intrinsic (internal discoloration).',
             'symptoms': [
@@ -733,8 +694,6 @@ DISEASE_DATABASE = {
             'urgency': 'Non-urgent - Cosmetic concern. Consult dentist at your convenience for whitening options.'
         },
         'hi': {
-            'name': 'दांतों का मलिनकिरण',
-            'emoji': '📋',
             'risk_level': 'low',
             'description': 'दांतों का मलिनकिरण दांतों में दाग या रंग परिवर्तन को संदर्भित करता है। यह बाहरी (सतह के दाग) या आंतरिक हो सकता है।',
             'symptoms': [
@@ -773,8 +732,6 @@ DISEASE_DATABASE = {
     
     'Hypodontia': {
         'en': {
-            'name': 'Hypodontia (Missing Teeth)',
-            'emoji': '📋',
             'risk_level': 'low',
             'description': 'Hypodontia is a developmental condition where one or more teeth fail to develop. It can affect dental function, appearance, and jaw development.',
             'symptoms': [
@@ -810,8 +767,6 @@ DISEASE_DATABASE = {
             'urgency': 'Non-urgent - Consult a dentist or orthodontist for evaluation of treatment options.'
         },
         'hi': {
-            'name': 'हाइपोडोंटिया (गायब दांत)',
-            'emoji': '📋',
             'risk_level': 'low',
             'description': 'हाइपोडोंटिया एक विकासात्मक स्थिति है जहां एक या अधिक दांत विकसित नहीं होते। यह दंत कार्य और जबड़े के विकास को प्रभावित कर सकता है।',
             'symptoms': [
@@ -850,8 +805,6 @@ DISEASE_DATABASE = {
     
     'Normal_Mouth': {
         'en': {
-            'name': 'Healthy Mouth',
-            'emoji': '✅',
             'risk_level': 'low',
             'description': 'This photo does not resemble any of the conditions this tool looks for. A photo cannot show everything, so keep up regular dental checkups.',
             'symptoms': [
@@ -878,8 +831,6 @@ DISEASE_DATABASE = {
             'urgency': 'Routine dental checkup every 6 months to maintain optimal oral health.'
         },
         'hi': {
-            'name': 'स्वस्थ मुंह',
-            'emoji': '✅',
             'risk_level': 'low',
             'description': 'यह फोटो उन स्थितियों से मेल नहीं खाती जिन्हें यह टूल पहचानता है। फोटो में सब कुछ नहीं दिखता, इसलिए नियमित दंत जांच कराते रहें।',
             'symptoms': [

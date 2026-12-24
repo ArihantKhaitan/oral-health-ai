@@ -2,7 +2,7 @@
 
     python training/prepare_data.py WORK_DIR
 
-Nothing here is committed to the repository. See training/README.md for sources and licences.
+Needs about 25 GB free. Nothing here is committed to the repository. See training/README.md for sources and licences.
 """
 import glob
 import io
@@ -10,6 +10,7 @@ import json
 import random
 import subprocess
 import sys
+import urllib.request
 import warnings
 import zipfile
 from multiprocessing import Pool
@@ -22,11 +23,15 @@ from PIL import Image, ImageFile, ImageOps
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 warnings.filterwarnings('ignore', category=UserWarning)
 SHORT_SIDE = 320
-KAGGLE = {'main': 'salmansajid05/oral-diseases', 'liptongue': 'shivam17299/oral-cancer-lips-and-tongue-images', 'zaid': 'zaidpy/oral-cancer-dataset'}
+WANTED = {photo['file'] for photo in json.loads((Path(__file__).parent / 'dataset.json').read_text())}
+KAGGLE = {'dentalai': 'pawanvalluri/dental-segmentation', 'atef': 'muhammadatef/oral-cancer-images-for-classification', 'main': 'salmansajid05/oral-diseases', 'liptongue': 'shivam17299/oral-cancer-lips-and-tongue-images', 'zaid': 'zaidpy/oral-cancer-dataset'}
 HF = 'https://huggingface.co/datasets/{}/resolve/refs%2Fconvert%2Fparquet/default/{}/{:04d}.parquet'
 PARQUET = {**{f'hr{i}': HF.format('HRruiH/Dataset-of-oral-mucosal-diseases', 'train', i) for i in range(3)},
            'gp0': HF.format('GPrabhanjana/oral-images', 'train', 0), 'coco': HF.format('detection-datasets/coco', 'val', 0),
+           **{f'metadent{i}': f'https://huggingface.co/datasets/dengwenhui/MetaDent/resolve/main/data/train-{i:05d}-of-00010.parquet' for i in range(10)},
            **{f'ffhq{i}': HF.format('pravsels/FFHQ_1024', 'partial-train', i) for i in range(6)}}
+ALPHADENT = 'https://huggingface.co/datasets/ZFTurbo/AlphaDent/resolve/main/AlphaDent.zip'
+GINGIVITIS = 'https://huggingface.co/datasets/ekacare/IntraOral_Gingivitis_Image_Captioning/resolve/main/{}'
 FOLDERS = {
     'main/Calculus/Calculus': 'main/Calculus', 'main/Gingivitis/Gingivitis': 'main/Gingivitis', 'main/hypodontia/hypodontia': 'main/Hypodontia',
     'main/Data caries/Data caries/caries orignal data set/done': 'main/Caries',
@@ -76,6 +81,41 @@ def from_parquet(job):
         save(Image.open(io.BytesIO(r['image']['bytes'])), out / source / names[r['label']] / f'{path.stem[-1]}_{n}_{stem}.jpg')
 
 
+def from_metadent(job):
+    path, out = job
+    for r in rows(path, ['id', 'image', 'source']):
+        target = f"img/meta/{r['source']}/{r['id']}.jpg"
+        if target in WANTED:
+            save(Image.open(io.BytesIO(r['image']['bytes'])), out / target[4:])
+
+
+def gingivitis(out):
+    names = [f'{split}-{i:05d}.parquet' for split, count in (('train', 100), ('test', 100), ('validation', 100)) for i in range(count)]
+    for name in names:
+        wanted = [p for p in WANTED if p.startswith(f'img/eka/x/{name[:-8]}_')]
+        if wanted:
+            data = urllib.request.urlopen(GINGIVITIS.format(name)).read()
+            photos = pq.read_table(io.BytesIO(data), columns=['Image'])['Image'].to_pylist()
+            for p in wanted:
+                save(Image.open(io.BytesIO(photos[int(Path(p).stem.split('_')[-1])])), out / p[4:])
+
+
+def extra_sources(raw, out):
+    """Sources added in version 5. Only the photos listed in dataset.json are kept."""
+    jobs = [(p, str(out / 'dai' / 'x' / (Path(p).name.split('_jpg')[0] + '_' + Path(p).name.split('.rf.')[1][:6] + '.jpg'))) for p in glob.glob(f'{raw}/dentalai/dentalai-2/*/*.jpg')]
+    for folder, target in (('normal', 'non'), ('Oral Cancer photos', 'cancer')):
+        jobs += [(p, str(out / 'atef' / target / f'{i}.jpg')) for i, p in enumerate(sorted(glob.glob(f'{raw}/atef/dataset/{folder}/*')))]
+    with Pool() as pool:
+        pool.map(from_file, [(a, b) for a, b in jobs if 'img/' + str(Path(b).relative_to(out)) in WANTED], 16)
+        pool.map(from_metadent, [(raw / f'metadent{i}.parquet', out) for i in range(10)])
+    fetch(ALPHADENT, raw / 'alphadent.zip')
+    with zipfile.ZipFile(raw / 'alphadent.zip') as archive:
+        for name in archive.namelist():
+            if f'img/alpha/x/{Path(name).stem}.jpg' in WANTED and not name.endswith('.txt'):
+                save(Image.open(io.BytesIO(archive.read(name))), out / 'alpha' / 'x' / f'{Path(name).stem}.jpg')
+    gingivitis(out)
+
+
 def smiles(files, out, seed, tag, faces=False):
     """Crop the teeth from aligned portraits: presumed healthy teeth, which the medical sets lack."""
     rnd, n = random.Random(seed), 0
@@ -116,6 +156,7 @@ def main(work):
     for n, r in enumerate(rows(raw / 'coco.parquet', ['image']), 1):
         if n % 2 == 0:
             save(Image.open(io.BytesIO(r['image']['bytes'])), out / 'neg' / 'coco' / f'{n}.jpg')
+    extra_sources(raw, out)
 
 
 if __name__ == '__main__':
