@@ -3,24 +3,19 @@ title: Oral Health AI
 emoji: 🦷
 colorFrom: blue
 colorTo: green
-sdk: streamlit
-sdk_version: 1.29.0
-app_file: app.py
+sdk: docker
+app_port: 8501
 pinned: false
 license: mit
+short_description: Photo screening for mouth conditions, English and Hindi
 ---
 
 # Oral Health AI - मौखिक स्वास्थ्य AI
 
-Early Detection Saves Lives | जल्दी पता लगाने से जीवन बचता है
+Take a photo of your mouth and get a first check for 10 conditions, in English or Hindi. This is a screening aid, not a
+diagnosis.
 
-## Features
-- 8-class oral disease detection
-- GradCAM visualization
-- Hindi + English support
-- Risk assessment questionnaire
+On 590 test photos kept out of training it flagged 94% of suspicious lesions (cancer and pre-cancerous conditions), did not
+flag 95% of other photos, and named the exact condition 79% of the time.
 
-## Model Performance
-- Test Accuracy: 86.96%
-- Oral Cancer Precision: 91%
-- Training Images: 10,860
+[Code, full results and limits on GitHub](https://github.com/ArihantKhaitan/oral-health-ai)

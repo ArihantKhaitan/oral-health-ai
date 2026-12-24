@@ -1,8 +1,7 @@
 # Results
 
-Place your training results here:
+- `metrics.json`: every test metric
+- `confusion_matrix.png`: 590 mouth photos and 220 other photos that the model never saw
+- `training_history.png`: loss and validation scores per epoch
 
-1. `confusion_matrix.png` - From Kaggle training
-2. `training_history.png` - From Kaggle training
-
-These files are generated during model training and evaluation.
+Regenerate with `training/evaluate.py` and `training/plots.py`.

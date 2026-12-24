@@ -1,0 +1,106 @@
+{
+  "test_photos": 590,
+  "accuracy": 0.7915,
+  "accuracy_ci95": [
+    0.757,
+    0.822
+  ],
+  "balanced_accuracy": 0.7356,
+  "answered_share": 0.9203,
+  "accuracy_when_answered": 0.8306,
+  "suspicious_auc": 0.9833,
+  "suspicious_sensitivity": 0.9375,
+  "suspicious_sensitivity_ci95": [
+    0.899,
+    0.962
+  ],
+  "suspicious_specificity": 0.9487,
+  "suspicious_specificity_ci95": [
+    0.922,
+    0.967
+  ],
+  "same_clinic_only": {
+    "lesions": 189,
+    "healthy": 58,
+    "auc": 0.9936,
+    "sensitivity": 0.9418,
+    "healthy_not_flagged": 0.9655
+  },
+  "cancer_flagged": 0.9508,
+  "cancer_flagged_ci95": [
+    0.865,
+    0.983
+  ],
+  "healthy_not_flagged": 0.9672,
+  "lesions_told_healthy": 0.025,
+  "not_a_mouth_rejected": 1.0,
+  "mouth_photos_wrongly_rejected": 0.0016,
+  "per_class": {
+    "Calculus": {
+      "recall": 0.75,
+      "precision": 0.706,
+      "photos": 16
+    },
+    "Caries": {
+      "recall": 0.618,
+      "precision": 0.75,
+      "photos": 34
+    },
+    "Gingivitis": {
+      "recall": 0.933,
+      "precision": 0.792,
+      "photos": 45
+    },
+    "Hypodontia": {
+      "recall": 0.953,
+      "precision": 0.953,
+      "photos": 43
+    },
+    "Normal_Mouth": {
+      "recall": 0.951,
+      "precision": 0.883,
+      "photos": 183
+    },
+    "Oral_Cancer": {
+      "recall": 0.754,
+      "precision": 0.676,
+      "photos": 61
+    },
+    "Tooth Discoloration": {
+      "recall": 0.594,
+      "precision": 0.76,
+      "photos": 32
+    },
+    "Ulcers": {
+      "recall": 0.622,
+      "precision": 0.852,
+      "photos": 37
+    },
+    "Leukoplakia": {
+      "recall": 0.61,
+      "precision": 0.658,
+      "photos": 41
+    },
+    "Lichen_Planus": {
+      "recall": 0.62,
+      "precision": 0.633,
+      "photos": 50
+    },
+    "Submucous_Fibrosis": {
+      "recall": 0.688,
+      "precision": 0.75,
+      "photos": 48
+    },
+    "Not_A_Mouth": {
+      "recall": 1.0,
+      "precision": 0.995,
+      "photos": 220
+    }
+  },
+  "external_benign_vs_malignant": {
+    "photos": 302,
+    "auc": 0.8529,
+    "malignant_flagged": 0.9028,
+    "benign_flagged": 0.4367
+  }
+}

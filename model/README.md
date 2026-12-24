@@ -1,18 +1,8 @@
-# Model Files
+# Model
 
-Place your trained model files here:
+- `oral_health_b0.onnx`: EfficientNet-B0, 224x224 RGB input, outputs `probs` (12 classes) and `cam` (a 7x7 map per class).
+- `model_info.json`: class names, preprocessing, calibration, alert level and test metrics. The app reads everything from here.
 
-1. `oral_disease_model.h5` - The trained TensorFlow/Keras model
-2. `class_names.json` - Already created with class labels
+`training/export_onnx.py` writes the network and `training/evaluate.py` updates the settings and metrics. See [training](../training/README.md).
 
-## How to get the model:
-
-1. Go to your Kaggle notebook
-2. Download from the Output section
-3. Place the `.h5` file in this folder
-
-## Model Details:
-- Architecture: EfficientNetB0
-- Input Size: 224x224x3
-- Output: 8 classes (softmax)
-- Size: ~50 MB
+The Keras model used up to version 3 (`oral_disease_model.h5`) is in the git history.
